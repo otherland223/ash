@@ -24,3 +24,6 @@ runs/**
 # keep the Claude-run results (text logs of tool calls, no frames)
 !runs/m4_*/
 !runs/m4_*/*.json
+!runs/m5_models/
+!runs/m5_models/*.json
+!runs/m5_models/*.sh

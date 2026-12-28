@@ -4,7 +4,10 @@ Labels from RAM (outdoor = a map with a global offset, the forest included), use
 like the position probe. Fade frames (black / half-faded) are left out.
     uv run python scripts/train_indoor_probe.py runs/jepa_v7/indoor_probe.pt runs/jepa_v7/latest.pt
 """
-import numpy as np, glob, torch, sys
+import numpy as np
+import glob
+import torch
+import sys
 from gb_nav_jepa.data import MAP_OFFSETS
 from gb_nav_jepa.wm import load_world_model
 wm = load_world_model(sys.argv[2] if len(sys.argv) > 2 else "runs/jepa_v7/latest.pt"); dev = wm.device

@@ -583,6 +583,7 @@ class TopoPlanner:
         self.drop_edges = drop_edges
         self._P = None
         self.debug = False
+        self.src, self._src = collections.Counter(), "?"  # per leg: replay / eye / mpc_sub / mpc_goal / mpc_unknown
         self.no_path = 0  # consecutive steps where memory has no path from here to the goal
         self.unknown = unknown  # farther than this from every node = screen not in memory
         self.name = f"topo-k{lookahead}{'p' if pos_subgoals else ''}+{local.name}"
@@ -615,6 +616,7 @@ class TopoPlanner:
         self._goal_id = None
         self.no_path = 0
         self._replayed, self._dead = None, set()  # last recorded-button press: (edge, thumbnail before)
+        self.src = collections.Counter()
         self._expect, self._fails, self._rev = None, {}, None  # edges that did not bring us closer
         self._not_here, self._here_thumb, self._still, self._last_here = set(), None, 0, None  # nodes ruled out as "here" on the current tile
         self._last_d = None  # dist-to-goal of the last chosen node (plausibility bound)
@@ -663,12 +665,17 @@ class TopoPlanner:
         return torch.isin(self._node_bld, torch.tensor(sorted(self.inside), device=self._node_bld.device))
 
     def act(self, gb: GameBoy, goal: Goal) -> str:
+        self._src = "?"
         a = self._act(gb, goal)
+        self.src[self._src] += 1  # who chose this button (ablation statistics, reset per leg)
         self._last_act = MOVE_ACTIONS.index(a) if a in MOVE_ACTIONS else None
         return a
 
     def _local(self, gb: GameBoy, frame: np.ndarray, goal: Goal) -> str:
         """Local JEPA planner, told which buttons already failed on this tile."""
+        if getattr(self.local, "blind", False):  # ablation: no predictor, a random button that has not failed here
+            free = [b for b in range(4) if b not in self._blocked_here] or list(range(4))
+            return MOVE_ACTIONS[int(self.local.rng.choice(free))]
         if getattr(self.local, "use_blocked", False):
             h = hash(frame.tobytes())
             self.local.blocked.update((h, b) for b in self._blocked_here)
@@ -728,6 +735,9 @@ class TopoPlanner:
         if (not self._goal_known or (mask is not None and not bool(mask.any()))
                 or self.mem.nearest(z0, mask=mask)[1] > self.unknown):
             self.no_path = 0
+            self._src = "mpc_unknown"
+            if getattr(self.local, "blind", False):
+                return self._local(gb, frame, goal)
             return self.local.act(gb, goal)  # unknown territory: no map to follow, plan locally
         h = thumb(frame[None])[0]  # not a hash: animated tiles change pixels while standing still
         if self._here_thumb is None or (h - self._here_thumb).norm() >= SAME_TILE:
@@ -766,6 +776,7 @@ class TopoPlanner:
                 for n, b in order:
                     if n and b not in self._blocked_here:
                         self._last_here = None
+                        self._src = "eye"
                         return MOVE_ACTIONS[b]
         cand = self.mem.near_set(z0, kmax=5, mask=mask)
         if getattr(self.mem, "lat_cap", None) is not None and self.mem.pix_w:
@@ -776,6 +787,7 @@ class TopoPlanner:
             cand = np.array([c for c in cand if int(c) not in self._not_here], dtype=np.int64)
             if len(cand) == 0:
                 self.no_path = 0
+                self._src = "mpc_goal"
                 return self._local(gb, frame, goal)
         if self._last_d is not None:  # one step can bring us at most one hop closer: a big jump is a look-alike
             ok = cand[self._dist[cand] >= self._last_d - MAX_JUMP]
@@ -823,6 +835,7 @@ class TopoPlanner:
             if btn is not None and btn not in self._blocked_here:
                 self._pressed[(here, first)] += 1
                 self._replayed = ((here, first), h)
+                self._src = "replay"
                 return MOVE_ACTIONS[btn]
         for _ in range(self.k):
             nbrs = fwd.indices[fwd.indptr[node] : fwd.indptr[node + 1]]
@@ -842,6 +855,7 @@ class TopoPlanner:
                         self._P = torch.cat([self.wm.position(c) for c in self.mem.leaders.split(4096)]).cpu().numpy()
                 x, y = np.round(self._P[node]).astype(int)
                 sub = Goal(frame=None, gx=int(x), gy=int(y), z=None)
+        self._src = "mpc_goal" if sub is goal else "mpc_sub"
         if self.debug:
             print("   here", here, self._dist[here], "sub", node, None if sub.z is not None and sub.frame is None and not self.pos_subgoals else (sub.gx, sub.gy))
         return self._local(gb, frame, sub)

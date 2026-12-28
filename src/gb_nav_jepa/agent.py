@@ -7,8 +7,11 @@ tool call:
     press(buttons, note)   1-10 buttons in order (every mode)
     go_to(place, note)     navigator walks to a named place (mode "nav" only)
 
-The harness itself never reads RAM to help Claude. RAM is read only to score
-the episode (task success) and, for the privileged BFS legs, to walk.
+Claude never sees a RAM value, and the learned legs choose every button from
+pixels and their own memory. The harness reads RAM as a referee: it scores the
+episode, stops a walk on arrival, at a battle or at an open text box (then it
+presses B), and detects a map change in walk_to. The privileged BFS and oracle
+legs also walk from RAM.
 """
 
 from __future__ import annotations
@@ -29,13 +32,18 @@ REPEL = 0xD0DB
 IN_BATTLE = 0xD057  # wIsInBattle: harness stop signal for the legs (like the arrival check), never shown
 BUTTONS = ["up", "down", "left", "right", "a", "b", "start"]
 
-# $ per 1M tokens: input, output (cache writes 1.25x input, cache reads 0.1x input)
+# $ per 1M tokens: input, output (cache writes 1.25x input; cache reads see CACHE_READ)
 PRICES = {
     "claude-fable-5-2": (8.0, 40.0),
+    "claude-opus-5-6": (4.0, 20.0),
     "claude-opus-5-5": (4.0, 20.0),
+    "claude-sonnet-5-6": (2.0, 10.0),
     "claude-sonnet-5-5": (2.0, 10.0),
     "claude-haiku-5-5": (0.10, 0.50),
 }
+# cache-read multiplier of the input price (platform pricing page, 2026-12)
+CACHE_READ = {"claude-fable-5-2": 0.025, "claude-opus-5-6": 0.05, "claude-opus-5-5": 0.05,
+              "claude-sonnet-5-6": 0.05, "claude-sonnet-5-5": 0.05}
 
 
 @dataclass
@@ -123,6 +131,10 @@ def tools_for(mode: str, places: Places | None, pointing: bool = False) -> list[
         },
         "strict": True,
     }]
+    if mode == "hints" and places is not None:  # baseline: same place list as the legs get, but no go_to
+        lines = "\n".join(f"- {n}: {d}" for n, d in zip(places.names, places.descs))
+        tools[0]["description"] += ("\nPlaces on the map (for orientation only; there is no navigator, you walk "
+                                    f"with press yourself):\n{lines}")
     if mode == "nav":
         lines = "\n".join(f"- {n}: {d}" for n, d in zip(places.names, places.descs))
         tools.append({
@@ -302,7 +314,7 @@ class Harness:
                  nav_budget: int = 150, repel: bool = True, pointing: bool = False, walk_budget: int = 40):
         """pointing: also offer walk_to (grid on the screenshot) and remember_place (mode nav only).
         `places` is changed in place by remember_place; pass a copy to keep episodes independent."""
-        assert mode in ("minimal", "nav")
+        assert mode in ("minimal", "hints", "nav")
         self.gb, self.task, self.mode, self.legs, self.places = gb, task, mode, legs, places
         self.nav_budget, self.repel, self.walk_budget = nav_budget, repel, walk_budget
         self.pointing = pointing and mode == "nav"
@@ -592,5 +604,5 @@ def _json_or_none(line: str):
 def api_cost(model: str, tokens: dict) -> float:
     """What the tokens would cost at API prices (on a subscription this is an estimate, not a bill)."""
     pin, pout = PRICES.get(model, (0.0, 0.0))
-    return (tokens["input"] * pin + tokens["output"] * pout + tokens["cache_read"] * 0.1 * pin
+    return (tokens["input"] * pin + tokens["output"] * pout + tokens["cache_read"] * CACHE_READ.get(model, 0.1) * pin
             + tokens["cache_write"] * 1.25 * pin) / 1e6

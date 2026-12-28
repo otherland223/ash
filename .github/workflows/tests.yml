@@ -1,0 +1,39 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:      # a release runs them too
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: Quick checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: tests/check.sh
+  tests:
+    name: Tests (CPU, no ROM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GBNAV_DEVICE: cpu
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: EB-JEPA model code, the version used here
+        run: |
+          git clone -q https://github.com/facebookresearch/eb_jepa ../eb_jepa
+          git -C ../eb_jepa checkout -q 966e61e9285b
+      - name: Dependencies, with the CPU build of PyTorch
+        run: |
+          uv venv -p 3.12
+          uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --no-sources -e . pytest
+      - run: .venv/bin/python -m pytest -q

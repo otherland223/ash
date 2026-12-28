@@ -1,0 +1,1063 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "forest",
+  "mode": "nav",
+  "legs": "topodr-k5+jepa-latent-n2-b",
+  "ckpt": "runs/jepa_v8/latest.pt",
+  "topo": "runs/jepa_v8/topo_r1_doors_pix0.5.pt",
+  "brain": "claude-code",
+  "model": "claude-sonnet-5-6",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 150,
+  "max_buttons": 6000,
+  "max_cost": 60.0,
+  "out": "runs/m5_models",
+  "pointing": true,
+  "keep_places": false,
+  "no_repel": false,
+  "window": false,
+  "speed": 1
+ },
+ "legs_spec": {
+  "legs": "topo-k5+jepa-latent-H4-n2-b+doors+replay",
+  "topo": {
+   "frames": 516000,
+   "nodes": 11679,
+   "global_nodes": 7900,
+   "buildings": 18,
+   "visits": 603,
+   "edges": 38430,
+   "warp_edges": 312,
+   "radius": 1.0,
+   "pix_w": 0.5,
+   "purity_mean": 0.9948047788040422,
+   "purity_p10": 1.0
+  }
+ },
+ "episodes": [
+  {
+   "calls": 11,
+   "buttons": 259,
+   "claude_buttons": 24,
+   "nav_steps": 235,
+   "go_to": 5,
+   "go_to_arrived": 4,
+   "walk_to": 1,
+   "walk_to_arrived": 1,
+   "remembered": [],
+   "tokens": {
+    "input": 22,
+    "output": 3243,
+    "cache_read": 19916,
+    "cache_write": 13051
+   },
+   "cost": 0.0670931,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_gate_door",
+      "note": "Goal: Pewter City via Viridian Forest. First go to the forest gate door, then press up to enter."
+     },
+     "result": "arrived at viridian_forest_gate_door after 57 steps",
+     "buttons": 57,
+     "pos": [
+      3,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 2,
+     "tool": "walk_to",
+     "input": {
+      "col": 4,
+      "row": 2,
+      "note": "Goal: Pewter City via Viridian Forest. Entering gate door; inside, walk north to the forest exit of the gate, then use go_to viridian_forest_* places."
+     },
+     "result": "entered a new area after 2 steps",
+     "buttons": 59,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City via Viridian Forest. In south gate building, walking north to exit into forest. Then use go_to viridian_forest_* places (east, middle, north_exit)."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 67,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City via Viridian Forest. In south gate building at north wall; trying col to the right to exit north into forest. Then use go_to viridian_forest_* places (east, middle, north_exit)."
+     },
+     "result": "pressed right up up",
+     "buttons": 70,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 5,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_east",
+      "note": "Now inside Viridian Forest south entrance. Goal: Pewter City. Go east -> middle -> north_exit, press up to leave, then route_2_north, pewter_city_south."
+     },
+     "result": "arrived at viridian_forest_east after 45 steps",
+     "buttons": 115,
+     "pos": [
+      131,
+      -185
+     ],
+     "map": 51
+    },
+    {
+     "call": 6,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_middle",
+      "note": "In Viridian Forest, reached east part. Now heading middle -> north_exit, press up to leave, then route_2_north, pewter_city_south. If a battle starts, press a to fight."
+     },
+     "result": "arrived at viridian_forest_middle after 23 steps",
+     "buttons": 138,
+     "pos": [
+      118,
+      -187
+     ],
+     "map": 51
+    },
+    {
+     "call": 7,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_north_exit",
+      "note": "In Viridian Forest middle. Going to north_exit, then press up to leave, then route_2_north, pewter_city_south. If a battle starts, press a to fight."
+     },
+     "result": "arrived at viridian_forest_north_exit after 92 steps",
+     "buttons": 230,
+     "pos": [
+      101,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "At forest north exit; pressing up to leave. Then enter gate building, go north through it, then go_to route_2_north, pewter_city_south. If a battle starts, press a."
+     },
+     "result": "pressed up up",
+     "buttons": 232,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "In north gate building; walking up to exit. Then go_to route_2_north, pewter_city_south. If battle, press a."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 240,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "In north gate building at top wall; trying col to the right for exit door. Then go_to route_2_north, pewter_city_south. If battle, press a."
+     },
+     "result": "pressed right up up",
+     "buttons": 243,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 11,
+     "tool": "go_to",
+     "input": {
+      "place": "pewter_city_south",
+      "note": "Exited Viridian Forest, now on Route 2 north. Heading to pewter_city_south. If battle, press a."
+     },
+     "result": "stopped after 16 steps (task goal reached)",
+     "buttons": 259,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 118.76877737045288
+    }
+   ]
+  },
+  {
+   "calls": 12,
+   "buttons": 256,
+   "claude_buttons": 33,
+   "nav_steps": 223,
+   "go_to": 3,
+   "go_to_arrived": 1,
+   "walk_to": 0,
+   "walk_to_arrived": 0,
+   "remembered": [],
+   "tokens": {
+    "input": 24,
+    "output": 4657,
+    "cache_read": 21667,
+    "cache_write": 14549
+   },
+   "cost": 0.0851572,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_gate_door",
+      "note": "Goal: reach Pewter City. Step 1: go to the forest gate door on Route 2, then press up to enter."
+     },
+     "result": "arrived at viridian_forest_gate_door after 57 steps",
+     "buttons": 57,
+     "pos": [
+      3,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter City. Entering the forest gate building (door north of me). Inside: walk north to the forest, then use go_to viridian_forest_* places, north exit, route_2_north, pewter_city_south."
+     },
+     "result": "pressed up up",
+     "buttons": 59,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter City. Inside forest south gate building, walking north to exit into forest. Then use go_to viridian_forest_* places, north exit, route_2_north, pewter_city_south."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 64,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 4,
+     "tool": "walk_to",
+     "input": {
+      "col": 5,
+      "row": 2,
+      "note": "Goal: reach Pewter City. In forest south gate building; trying the north doorway at top (tile 5,2). Then use go_to viridian_forest_* places, north exit, route_2_north, pewter_city_south."
+     },
+     "result": "walk_to works outdoors only; use press here",
+     "buttons": 64,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter City. In forest south gate building; going through north doorway at top. Once in forest use go_to viridian_forest_* places, north exit, route_2_north, pewter_city_south. walk_to does not work indoors."
+     },
+     "result": "pressed right up up up",
+     "buttons": 68,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 6,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_north_exit",
+      "note": "Goal: reach Pewter City. Now inside Viridian Forest (south). Heading to north exit; then press up to leave, go_to route_2_north, pewter_city_south. If blocked by battle, press a; retry go_to or use viridian_forest_east/middle."
+     },
+     "result": "did not arrive at viridian_forest_north_exit within 150 steps; stopped",
+     "buttons": 218,
+     "pos": [
+      101,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter City. At north-west corner of Viridian Forest, pressing up to exit. Then pass through gate building (press up), go_to route_2_north, then pewter_city_south."
+     },
+     "result": "pressed up up up",
+     "buttons": 221,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter City. Made it through the forest; now inside north gate building, walking up to exit. Once outside: go_to route_2_north, then pewter_city_south."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 229,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: reach Pewter City. Inside a building (north gate?); no exit visible straight up, exploring right. walk_to fails indoors. Once outside: go_to route_2_north, then pewter_city_south."
+     },
+     "result": "pressed right right right",
+     "buttons": 232,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter City. In gate building; trying north door about 3 tiles left of where I was (also try 2 left + up if fails). walk_to fails indoors. Once outside: go_to route_2_north, then pewter_city_south."
+     },
+     "result": "pressed left left left up up",
+     "buttons": 237,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter City. In gate building; trying door-like object at top wall, one tile right. walk_to fails indoors. Once outside: go_to route_2_north, then pewter_city_south."
+     },
+     "result": "pressed right up up",
+     "buttons": 240,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 12,
+     "tool": "go_to",
+     "input": {
+      "place": "pewter_city_south",
+      "note": "Goal: reach Pewter City. Appear to be outside north of forest gate on Route 2; using go_to pewter_city_south."
+     },
+     "result": "stopped after 16 steps (task goal reached)",
+     "buttons": 256,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 146.8023111820221
+    }
+   ]
+  },
+  {
+   "calls": 10,
+   "buttons": 252,
+   "claude_buttons": 27,
+   "nav_steps": 225,
+   "go_to": 3,
+   "go_to_arrived": 1,
+   "walk_to": 1,
+   "walk_to_arrived": 1,
+   "remembered": [],
+   "tokens": {
+    "input": 20,
+    "output": 3747,
+    "cache_read": 18165,
+    "cache_write": 11601
+   },
+   "cost": 0.068329,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_gate_door",
+      "note": "Goal: Pewter City. Step 1: go to forest gate door, press up to enter. Then walk through gate into forest."
+     },
+     "result": "arrived at viridian_forest_gate_door after 57 steps",
+     "buttons": 57,
+     "pos": [
+      3,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 2,
+     "tool": "walk_to",
+     "input": {
+      "col": 4,
+      "row": 2,
+      "note": "Goal: Pewter City. Entering forest gate door now. Inside gate, walk north to the exit into forest; then use go_to viridian_forest_* places."
+     },
+     "result": "entered a new area after 2 steps",
+     "buttons": 59,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. In south gate building, walking north to forest exit. Then use go_to viridian_forest_* places (south, east, middle, north_exit), route_2_north, pewter_city_south."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 67,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. In south gate building at its north wall; trying door at col right of me. Then use go_to viridian_forest_* places (south, east, middle, north_exit), route_2_north, pewter_city_south."
+     },
+     "result": "pressed right up up",
+     "buttons": 70,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 5,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_north_exit",
+      "note": "Goal: Pewter City. Now inside Viridian Forest south. Heading to north exit (if it fails, go via east, middle). Then press up to leave, route_2_north, pewter_city_south."
+     },
+     "result": "did not arrive at viridian_forest_north_exit within 150 steps; stopped",
+     "buttons": 220,
+     "pos": [
+      101,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. Appear to be at forest north exit (sign, map edge). Pressing up to leave; then walk through gate, go_to route_2_north, pewter_city_south."
+     },
+     "result": "pressed up up up up",
+     "buttons": 224,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. Now inside north gate building; walking up to exit. Then go_to route_2_north / pewter_city_south."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 230,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. In north gate building, pressing up at top to exit. If stuck, try moving right one tile then up. Once outside: go_to pewter_city_south."
+     },
+     "result": "pressed up up up",
+     "buttons": 233,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. In north gate building, exit door at top (tile right of where I was). Once outside: go_to pewter_city_south."
+     },
+     "result": "pressed right up up",
+     "buttons": 236,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 10,
+     "tool": "go_to",
+     "input": {
+      "place": "pewter_city_south",
+      "note": "Goal: Pewter City. Exited forest north gate, now on Route 2 north. Using go_to pewter_city_south."
+     },
+     "result": "stopped after 16 steps (task goal reached)",
+     "buttons": 252,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 135.17994856834412
+    }
+   ]
+  },
+  {
+   "calls": 11,
+   "buttons": 259,
+   "claude_buttons": 24,
+   "nav_steps": 235,
+   "go_to": 5,
+   "go_to_arrived": 4,
+   "walk_to": 1,
+   "walk_to_arrived": 1,
+   "remembered": [],
+   "tokens": {
+    "input": 22,
+    "output": 3574,
+    "cache_read": 19916,
+    "cache_write": 13187
+   },
+   "cost": 0.0707431,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_gate_door",
+      "note": "Goal: Pewter City. Heading to Viridian Forest gate door; then press up to enter, cross gate, forest (south -> east -> middle -> north_exit), route_2_north, pewter_city_south."
+     },
+     "result": "arrived at viridian_forest_gate_door after 57 steps",
+     "buttons": 57,
+     "pos": [
+      3,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 2,
+     "tool": "walk_to",
+     "input": {
+      "col": 4,
+      "row": 2,
+      "note": "Goal: Pewter City. Entering forest gate building; then walk up through gate, then go_to viridian_forest_south -> east -> middle -> north_exit, press up, route_2_north, pewter_city_south."
+     },
+     "result": "entered a new area after 2 steps",
+     "buttons": 59,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. Inside south forest gate; walking up to forest door (col 4/5 at top). Then go_to viridian_forest_south -> east -> middle -> north_exit, press up, route_2_north, pewter_city_south."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 67,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. In south forest gate; 'up' at col4 did nothing, trying the column to the right for the forest door. Then go_to viridian_forest_south -> east -> middle -> north_exit, press up, route_2_north, pewter_city_south."
+     },
+     "result": "pressed right up up",
+     "buttons": 70,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 5,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_east",
+      "note": "Goal: Pewter City. Now inside Viridian Forest (south). go_to forest_east -> middle -> north_exit, press up, route_2_north, pewter_city_south."
+     },
+     "result": "arrived at viridian_forest_east after 45 steps",
+     "buttons": 115,
+     "pos": [
+      131,
+      -185
+     ],
+     "map": 51
+    },
+    {
+     "call": 6,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_middle",
+      "note": "Goal: Pewter City. In Viridian Forest, reached east. Now go_to forest_middle -> north_exit, press up, route_2_north, pewter_city_south. If a battle starts, fight with a."
+     },
+     "result": "arrived at viridian_forest_middle after 23 steps",
+     "buttons": 138,
+     "pos": [
+      118,
+      -187
+     ],
+     "map": 51
+    },
+    {
+     "call": 7,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_north_exit",
+      "note": "Goal: Pewter City. In Viridian Forest, past middle, heading to north_exit; then press up, route_2_north, pewter_city_south. If a battle starts, fight with a."
+     },
+     "result": "arrived at viridian_forest_north_exit after 92 steps",
+     "buttons": 230,
+     "pos": [
+      101,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. At forest north exit, pressing up to leave (through north gate building, keep going up). Then go_to route_2_north, pewter_city_south. If battle, fight with a."
+     },
+     "result": "pressed up up",
+     "buttons": 232,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. Inside north gate building, walking up to exit. Then go_to route_2_north, pewter_city_south. If battle, fight with a."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 240,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. In north gate building; exit is probably at top col 5 (trying right, up). Then go_to route_2_north, pewter_city_south. If battle, fight with a."
+     },
+     "result": "pressed right up up",
+     "buttons": 243,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 11,
+     "tool": "go_to",
+     "input": {
+      "place": "pewter_city_south",
+      "note": "Goal: Pewter City. Out of the forest, on route 2 north; navigating to pewter_city_south."
+     },
+     "result": "stopped after 16 steps (task goal reached)",
+     "buttons": 259,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 130.45660305023193
+    }
+   ]
+  },
+  {
+   "calls": 10,
+   "buttons": 249,
+   "claude_buttons": 24,
+   "nav_steps": 225,
+   "go_to": 3,
+   "go_to_arrived": 1,
+   "walk_to": 1,
+   "walk_to_arrived": 1,
+   "remembered": [],
+   "tokens": {
+    "input": 20,
+    "output": 2949,
+    "cache_read": 18165,
+    "cache_write": 11616
+   },
+   "cost": 0.0603865,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_gate_door",
+      "note": "Goal: Pewter City via Viridian Forest. Heading to the forest gate door; then press up to enter."
+     },
+     "result": "arrived at viridian_forest_gate_door after 57 steps",
+     "buttons": 57,
+     "pos": [
+      3,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 2,
+     "tool": "walk_to",
+     "input": {
+      "col": 4,
+      "row": 2,
+      "note": "Goal: Pewter City via Viridian Forest. Entering gate building; inside, walk up through to the forest, then use go_to forest places (south, east, middle, north_exit)."
+     },
+     "result": "entered a new area after 2 steps",
+     "buttons": 59,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City via Viridian Forest. In gate building, walking up to north door into forest; then use go_to forest places (south, east, middle, north_exit)."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 67,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 4,
+     "tool": "walk_to",
+     "input": {
+      "col": 5,
+      "row": 3,
+      "note": "Goal: Pewter City via Viridian Forest. In gate building, trying north door at top (col 5); if not, try stepping right then up. Then use go_to forest places (east, middle, north_exit)."
+     },
+     "result": "walk_to works outdoors only; use press here",
+     "buttons": 67,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City via Viridian Forest. In gate building at north wall; trying right then up to exit into forest. Then use go_to forest places (east, middle, north_exit)."
+     },
+     "result": "pressed right up up",
+     "buttons": 70,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 6,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_forest_north_exit",
+      "note": "Goal: Pewter City. Now inside Viridian Forest (south). Heading to north_exit with go_to; then press up to leave, go_to pewter_city_south."
+     },
+     "result": "did not arrive at viridian_forest_north_exit within 150 steps; stopped",
+     "buttons": 220,
+     "pos": [
+      101,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. In Viridian Forest, appear to be at north-west near the exit (sign). Pressing up to leave; then go_to pewter_city_south. If not out, try go_to viridian_forest_north_exit again."
+     },
+     "result": "pressed up up up up",
+     "buttons": 224,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. Now inside the north gate building (out of forest). Walking up to exit north; then go_to pewter_city_south."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 230,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. In north gate building; trying the door at top (one tile right). After exiting, go_to pewter_city_south."
+     },
+     "result": "pressed right up up",
+     "buttons": 233,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 10,
+     "tool": "go_to",
+     "input": {
+      "place": "pewter_city_south",
+      "note": "Goal: Pewter City. Exited Viridian Forest north gate, now on Route 2 north. Using go_to pewter_city_south."
+     },
+     "result": "stopped after 16 steps (task goal reached)",
+     "buttons": 249,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 119.00352168083191
+    }
+   ]
+  }
+ ]
+}

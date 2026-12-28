@@ -1,89 +1,160 @@
 # ash
 
-**Learned legs for an LLM agent.** A small JEPA world model and a topological memory, both
-learned from pixels, walk a Game Boy RPG character (Pokémon Red) to wherever Claude points. Claude
-keeps the language jobs (reading, choosing sub-goals, battles); the legs do the walking.
+**Learned legs for an LLM agent.** A 2.7M-parameter JEPA world model and a topological memory,
+both learned from pixels, walk a Game Boy character (Pokémon Red) to wherever Claude points.
+With these legs, the smallest Claude model crosses Viridian Forest in 8 decisions for $0.003. That
+is the same success rate as Claude Opus without legs, at about 1/170 of the cost.
 
-The Python package is `gb_nav_jepa` (the project's working name).
-
-With these legs, the smallest Claude model (Haiku 5.5) gets from Viridian City through Viridian
-Forest to Pewter City in **5/5 episodes, with 8 decisions and $0.003 per episode**. That matches
-legs that cheat with full map knowledge. Without legs, it fails every time: 0/3 in 150 decisions.
-
-The harness is minimal: at play time the agent sees only the screen. Game RAM is read only to
-train probes and to score results.
+[![Tests](https://github.com/otherland1312/ash/actions/workflows/tests.yml/badge.svg)](https://github.com/otherland1312/ash/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/otherland1312/ash)](https://github.com/otherland1312/ash/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > Research code, not a product. The ROM, save states, recorded frames and trained checkpoints are
-> **not** included (see [What is not included](#what-is-not-included)). Every number below has to be
-> regenerated locally from your own cartridge dump.
+> **not** included (see [What is not included](#what-is-not-included)). Every number below has to
+> be regenerated from your own cartridge dump.
 
-## Key results
+## The idea
 
-| Claude Haiku 5.5, 5 episodes per row unless noted | Success | Decisions | $ / episode |
-|---|---|---|---|
-| Forest task (Viridian → Route 2 → Viridian Forest → Pewter), alone | 0/3 | 150 (limit) | 0.08 |
-| same, + hand-written path search (BFS) legs | 0/3 | 150 (limit) | 0.11 |
-| same, **+ learned legs (final)** | **5/5** | **8.2** (5-12) | **0.003** |
-| same, + oracle legs (privileged ceiling) | 5/5 | 8.2 (7-9) | 0.003 |
-| Trips to named places (2 tasks): alone vs. + legs (learned or BFS) | 2/10 vs. **20/20** | | Fisher p = 8e-6 |
-| [PokeBench](https://github.com/Biabuyan/pokebench) S2 (wild battles on): alone vs. + earlier learned legs (v5) | 0/5 vs. **5/5** | 100 vs. 53 | 0.035 vs. 0.020 |
+LLM agents that play Pokémon spend most of their calls on walking. Each step is a full model
+request with a screenshot, and a model that misreads one corridor can loop for hundreds of turns.
+The well-known harnesses solve this with a pathfinder that reads the game's map from memory (RAM):
+Claude Plays Pokémon has a Navigator, Gemini Plays Pokémon a Pathfinder sub-agent, and the
+PokéAgent baseline uses A*.
 
-Navigation alone, final legs (goal = a screenshot, pixels only; success / SPL):
+ash asks whether that walking can be **learned from pixels** instead, like a pair of legs.
+The language model keeps the language jobs: it reads the screen, decides where to go next and
+handles dialogs. It hands the walking to a small learned system that never reads RAM.
+
+<p align="center">
+<img src="assets/how-it-works.svg" width="900" alt="Claude reads the screen and names a place. The learned legs (a JEPA encoder, a topological memory and a button controller, all trained from pixels) press the buttons that walk there. Game RAM is only a referee: it stops walks and scores the task, and neither Claude nor the legs see it.">
+</p>
+
+## Results
+
+**Task:** Viridian City → Route 2 → Viridian Forest → Pewter City, the first long walk of the game.
+The harness, tools and limits are the same for every row (150 decisions, 5 episodes per row unless
+noted). All runs go through the `claude` CLI. `$` is the token cost at API prices.
+
+| Model | Help | Success | Decisions | Button presses | $ / episode |
+|---|---|---|---|---|---|
+| Haiku 5.5 | none (screen only) | 0/5 | 150 (limit) | 402 | 0.079 |
+| Haiku 5.5 | list of named places, as text | 0/5 | 150 (limit) | 508 | 0.089 |
+| Haiku 5.5 | hand-written BFS legs (one screen, RAM grid) | 0/3 | 150 (limit) | 3,915 | 0.111 |
+| Sonnet 5.6 | list of named places, as text | 5/5 | 62 (46–86) | 341 | 0.491 |
+| Opus 5.6 | list of named places, as text | 5/5 | 36 (33–42) | 281 | 0.562 |
+| **Haiku 5.5** | **ash legs** | **5/5** | **8.2** (5–12) | 234 | **0.0033** |
+| Sonnet 5.6 | ash legs | 5/5 | 10.8 (10–12) | 255 | 0.070 |
+| Opus 5.6 | ash legs | 5/5 | 12.2 (10–14) | 258 | 0.139 |
+| Haiku 5.5 | oracle legs (full map from RAM, the ceiling) | 5/5 | 8.2 (7–9) | 315 | 0.0032 |
+
+What this shows:
+
+- **The legs turn the cheapest model from 0/5 into 5/5.** The same model gets the same place names
+  as text and still fails. Knowing *where* to go is not enough. It has to walk there.
+- **Larger models can walk by themselves**, at a price. Sonnet and Opus succeed without legs, but
+  they need 36–62 decisions and about $0.50 per episode. Haiku with legs needs 8 decisions and
+  $0.003: about 150–170× cheaper.
+- **The legs help every model.** With legs, Sonnet needs 11 instead of 62 decisions and gets 7×
+  cheaper. Opus needs 12 instead of 36 and gets 4× cheaper.
+- **The learned legs match the oracle.** Legs with the full map from RAM need the same 8.2 decisions.
+
+### Navigation alone
+
+Here no LLM is involved. The goal is a screenshot, and the legs walk there from pixels.
+The results are success rate and SPL (1.0 = shortest path every time).
 
 | Forest | Route 2 | Route 22 | Known terrain | Across buildings to Pewter | 7 places × 3 starts |
 |---|---|---|---|---|---|
 | 100% (0.94) | 100% (0.97) | 100% (0.67) | 100% (0.97) | 8/8 starts | 21/21 |
 
-On 300 random start/goal pairs from the first stage, the memory-based legs reach 97-99%, against
-94% for the screen-only path-search baseline (McNemar p = 0.003 for the best encoder).
+On 300 random start and goal pairs in the forest, the final legs reach 300/300.
+Trips to two named places, Haiku alone against Haiku with legs: 2/10 against 20/20. On
+[PokeBench](https://github.com/Biabuyan/pokebench) S2 (wild battles on), with an earlier version of
+the legs: 0/5 against 5/5, 100 against 53 decisions.
 
-**Caveats, read these with the numbers.**
-- These areas were recorded and trained on.
-- On **unrecorded** ground (north Pewter), the legs reach 3/4 goals after one exploration walk,
-  0/4 before it. The exploration walk uses a privileged explorer that reads RAM. The same four goals
-  were also used to develop the fixes, so 3/4 is not a held-out result.
-- *n* is small: 3-5 episodes per cell.
-- The BFS baseline sees one screen only and treats ledges as walls. A full-map planner would come
-  close to 100%; that is what the oracle row shows.
-- Story flags are set in RAM to open the road north and mark the forest trainers as beaten. A repel
-  keeps wild battles off, except in the PokeBench test.
-- `$` is the API-equivalent token cost. All runs went through the `claude` CLI (`--brain claude-code`).
+### What each part contributes
+
+We removed one part at a time on the 300 forest pairs (2 seeds × 150):
+
+| Legs | Success | SPL |
+|---|---|---|
+| Final: memory + replay of recorded moves + world-model MPC | 300/300 | 0.94 |
+| Memory + replay, MPC replaced by random buttons | 300/300 | 0.94 |
+| Memory + world-model MPC, no replay | 211/300 (70%) | 0.64 |
+| Memory + random buttons, no replay | 3/300 | |
+| World-model MPC alone (no memory) | 90/300 (30%) | |
+| Random buttons | 2/300 | |
+
+- **The memory does the long-range work.** 99% of the final legs' moves are replays of recorded
+  moves along a route through the memory graph.
+- **The encoder matters, the predictor less so.** The encoder's embedding is half of the
+  memory's key. On recorded ground, the action predictor adds nothing measurable. It only matters
+  without replay, where it lifts success from 1% to 70%.
+- **The predictor's horizon is the limit.** It imagines 4 steps ahead and scores them by embedding
+  distance, which ignores walls. We trained a head that predicts the real number of steps between
+  two screens instead. On held-out episodes its rank correlation with the true step count is
+  0.97, against 0.23 for embedding distance. Alone, MPC with this head reaches 45% instead of 30%, and long trips 33% instead of
+  10%. Inside the memory, where the next sub-goal is only 5 nodes ahead, embedding distance is
+  still better (70% against 57–64%).
 
 The full record, with dates and every failed attempt, is in
 [docs/LAB_NOTEBOOK.md](docs/LAB_NOTEBOOK.md).
 
+## How ash compares with other Pokémon agents
+
+| Project | How it walks | What the walker sees | Scope |
+|---|---|---|---|
+| [Claude Plays Pokémon](https://latent.space/reading/claude-plays-pokemon/) | Navigator to a tile visible on screen | screen + location text from RAM | whole game (Red finished by Opus 4.7, 2026) |
+| [Gemini Plays Pokémon](https://rentry.co/gpp-about-20250612) | Pathfinder sub-agent (an LLM doing BFS) | RAM minimap as text | whole game (Blue in ~406 h) |
+| [PokéAgent Challenge](https://arxiv.org/html/2603.15563) baseline | A* | map from RAM | Emerald up to the first gym |
+| [PokeDreamer](https://github.com/xoTEMPESTox/PokeDreamer) | skills trained inside a diffusion world model | pixels, but its LLM planner reads RAM | first badge |
+| **ash** | learned legs: JEPA + topological memory | pixels only, RAM is a referee | Viridian → Pewter, on recorded ground |
+
+For a sense of scale: an independent, unverified single run of a frontier model with screen
+input only reports 1,381 turns and about $50 to reach Pewter
+([source](https://dev.to/qingze_hu_c4c251c1b353ede/i-replicated-the-vision-only-pokemon-run-anthropic-showcased-on-the-fable-5-launch-page-then-i-35ah)).
+ash gets there in 8 decisions and $0.003.
+
+**This is not a fair race.** The others play the whole game, with battles, on ground they never
+trained on. ash covers about 1% of the game, and its legs were trained on that ground. What ash
+shows is narrower: on known ground, a small learned model can replace a RAM pathfinder, and then
+the smallest LLM is enough.
+
 ## How it works
 
-```mermaid
-flowchart LR
-  S[Screen pixels] --> C["Claude<br/>press / go_to / walk_to"]
-  C -->|"go_to(place)"| L
-  subgraph L [Learned legs]
-    E[JEPA encoder] --> M["Topological memory<br/>key: latent + 8x8 thumbnail<br/>door context"]
-    M -->|next node| P["Replay recorded button<br/>or MPC with the action predictor"]
-  end
-  S --> E
-  P --> B[Buttons] --> G[PyBoy emulator]
-  G --> S
-  R[(Game RAM)] -.->|scoring and training targets only| X[Evaluator]
-```
-
-- **World model** ([EB-JEPA](https://github.com/facebookresearch/eb_jepa) recipe, 2.7M params): an
-  IMPALA CNN encoder plus a GRU predictor that imagines the next embedding for each button. It was
-  trained on 512k frames of random play.
-- **Local planner (MPC)**: the planner imagines all 4^4 button sequences and scores each by its
-  embedding distance to the goal screenshot, with a novelty bonus. It presses the first button,
-  then plans again.
-- **Topological memory**: a graph over recorded frames. Each node is keyed by embedding plus an
-  8×8 thumbnail. The latent part of the distance is capped, because the encoder is unreliable on
-  unseen screens. Edges come from recorded moves. Indoor screens match only after the same door.
-  Dijkstra finds the route. The legs replay the recorded button for each edge and fall back to MPC
-  if the screen does not change.
+- **World model** ([EB-JEPA](https://github.com/facebookresearch/eb_jepa) recipe, 2.7M params):
+  an IMPALA CNN encoder turns a screen into an embedding. A GRU predictor imagines the next
+  embedding for each button. Trained on 512k frames of random play.
+- **Topological memory**: a graph of about 11.7k places built from the recorded play. A place is
+  keyed by its embedding plus an 8×8 thumbnail. The embedding part of the distance is capped,
+  because the encoder is unreliable on screens it never saw. Edges are recorded moves. Indoor
+  screens only match after the same door. Dijkstra finds the route.
+- **Controller**: replay the recorded button of the next edge on the route. If the screen does
+  not change, fall back to MPC: imagine all 4⁴ button sequences, score each by its distance to a
+  place 5 hops ahead, press the first button, plan again.
 - **Claude's tools**: `press(buttons)`, `go_to(place)` (named places with a goal screenshot) and
   `walk_to(col, row)` (point at a tile on a grid drawn over the screenshot). Each decision is one
-  stateless request: task, last 20 actions, Claude's own note and the current screenshot.
+  stateless request: the task, the last 20 actions, Claude's own note and the current screenshot.
+- **What reads RAM.** Claude never sees a RAM value, and the legs choose every button from pixels
+  and their own memory. The harness reads RAM as a referee: it stops a walk on arrival, at a
+  battle or at an open text box (then it presses B), and it scores the task. Training also uses
+  RAM, for probes and for the labels of the distance head.
 
 Design notes and known gaps: [docs/design.md](docs/design.md).
+
+## Caveats
+
+- **Recorded ground.** The legs were trained on the areas they are tested on. On **unrecorded**
+  ground (north Pewter), they reach 3/4 goals after one exploration walk, 0/4 before it. That
+  exploration walk uses a privileged explorer that reads RAM, and the same four goals were used to
+  develop the fixes, so 3/4 is not a held-out result.
+- **Story flags and repel.** Flags are set in RAM to open the road north and to mark the forest
+  trainers as beaten. A repel keeps wild battles away, except in the PokeBench test.
+- **Small samples**: 3–5 episodes per row, one game, one encoder family.
+- **The BFS baseline** sees the walkable tiles of the current screen only (read from RAM) and treats
+  ledges as walls. A full-map planner reaches the oracle row.
+- **Costs** are API-price estimates from token counts. On a Claude subscription nothing is billed per
+  token.
 
 ## What is not included
 
@@ -94,15 +165,15 @@ Design notes and known gaps: [docs/design.md](docs/design.md).
 | Trained checkpoints and memories (`runs/jepa_*`) | trained on game frames | train locally (Reproduce, step 3) |
 | Datasets (`data/nav_v*`) | game frames | recorded locally (Reproduce, step 2) |
 
-Included: all code, and the Claude run logs (`runs/m4_*/*.json`: tool calls, Claude's notes,
-token counts; no images).
+Included: all code, and the Claude run logs (`runs/m4_*/*.json`, `runs/m5_models/*.json`: tool
+calls, Claude's notes and token counts, no images).
 
 ## Requirements
 
 - Linux, Python 3.12, [uv](https://docs.astral.sh/uv/).
 - Pokémon Red (English, Game Boy) as `roms/red.gb`.
-- One NVIDIA GPU for training. An RTX 5070 Ti (16 GB) was used; one training run takes 14-33 min.
-  `pyproject.toml` pins the CUDA 12.8 PyTorch wheels; edit `[tool.uv.sources]` for another CUDA
+- One NVIDIA GPU for training. An RTX 5070 Ti (16 GB) was used. One training run takes 14–33 min.
+  `pyproject.toml` pins the CUDA 12.8 PyTorch wheels. Edit `[tool.uv.sources]` for another CUDA
   version. Navigation and play also run on the CPU (`GBNAV_DEVICE=cpu`).
 - The EB-JEPA code next to this repo (the model classes are imported from it):
 
@@ -124,6 +195,7 @@ uv sync
 # 1. sanity: RAM addresses, start states (headless, seconds)
 uv run python scripts/verify_ram.py --rom roms/red.gb
 uv run python scripts/make_states.py --rom roms/red.gb          # walks past Oak, sets story flags
+uv run python scripts/make_forest_states.py                     # start states for the forest task
 
 # 2. data: start states per area, then random-policy episodes from them
 #    (nav_v1 -> nav_v5: Pallet/Route 1/Viridian, + north/west Viridian, + Route 22, + Route 22 gap,
@@ -147,24 +219,33 @@ uv run python scripts/eval_cross.py --navs topodr-k5+jepa-latent-n2-b --ckpt run
     --topo runs/jepa_v8/topo_r1_doors_pix0.5.pt
 
 # 5. headline: Haiku on the forest task with the final legs
-uv run python scripts/make_forest_states.py
 uv run python scripts/claude_play.py --task forest --mode nav --pointing \
     --legs topodr-k5+jepa-latent-n2-b --ckpt runs/jepa_v8/latest.pt \
     --topo runs/jepa_v8/topo_r1_doors_pix0.5.pt \
     --brain claude-code --model claude-haiku-5-5 --episodes 5 --max_calls 150 --out runs/m4_forest_final
+
+# 6. model comparison (all rows of the results table) and the ablation
+bash runs/m5_models/run.sh
+uv run python scripts/eval_nav.py --testset states/testset_forest.npz --pairs 150 --seed 0 \
+    --ckpt runs/jepa_v8/latest.pt --topo runs/jepa_v8/topo_r1_doors_pix0.5.pt \
+    --navs topodr-k5+jepa-latent-n2-b topodr-k5+blind topod-k5+jepa-latent-n2-b jepa-latent-n2-b random --out runs/ablation_forest
+
+# 7. optional: the steps-to-goal head (trained on memory hops, then on imagined embeddings)
+uv run python scripts/train_dist.py && uv run python scripts/train_dist_pred.py
 ```
 
 The training commands in step 3 match the arguments stored in the checkpoints. The episode counts
-per dataset stage and the evaluation behind each table are in the notebook. For a first look without training, step 5 also runs
-with `--legs bfs` (hand-written path search) or `--mode minimal` (no legs).
+per dataset stage and the evaluation behind each table are in the notebook. For a first look
+without training, step 5 also runs with `--legs bfs` (hand-written path search) or `--mode minimal`
+(no legs).
 
 ## Limitations and open problems
 
-- **Unseen ground.** The encoder's latent jumps on screens it never saw. The memory falls back to
-  pixel thumbnails there, which works after one exploration walk, but the explorer is privileged.
+- **Unseen ground.** The encoder's embedding jumps on screens it never saw. The memory falls back
+  to pixel thumbnails there. That works after one exploration walk, but the explorer is privileged.
   An explorer that works from pixels (Claude itself) is the next step.
-- **Imagination is short.** MPC plans 4 steps ahead with an embedding distance that ignores walls.
-  The memory does the long-range work. A learned steps-to-goal head is the planned fix.
+- **Imagination is short.** The learned steps-to-goal head helps MPC on its own but not yet inside
+  the memory. Training the encoder itself on walking distance is the next experiment.
 - **Recognition, not walking, limits small models** on tasks without a named target: Haiku entered
   the wrong house and claimed success.
 - **Small samples**, one game, one encoder family, tuned on the areas it was tested on.
@@ -189,21 +270,24 @@ scripts/
   record.py             dataset recorder -> data/<run>/ep_*.npz + meta.json
   train_jepa.py         EB-JEPA world model on game frames + position probe
   train_indoor_probe.py indoor/outdoor probe on embeddings (door context)
+  train_dist.py         steps-to-goal head on memory hops
+  train_dist_pred.py    the same head, fine-tuned on imagined embeddings
   train_lewm.py         LeWorldModel (../le-wm) on game frames, comparison only
   make_route.py, make_testset.py, geodesic.py   route legs, random test positions, true distances
   make_places.py        named places with goal screenshots for go_to
   build_topo.py         topological memory for a checkpoint
-  eval_nav.py           navigator comparison on route legs or random pairs
+  eval_nav.py           navigator comparison and ablation on route legs or random pairs
   eval_cross.py         go_to from many starts to one place (cross test, place grid)
   eval_explore.py       play-and-learn on unrecorded north Pewter
   eye_test.py, eye_vjepa.py   does an encoder give one place one fingerprint?
-  claude_play.py        Claude plays a task with or without legs
+  claude_play.py        Claude plays a task: no help, place list, or legs
   play.py               windowed play, save a start state
   dev/                  debugging traces and a demo GIF (local output only)
 docs/
   LAB_NOTEBOOK.md       chronological research record, glossary of version names
   design.md             design notes and known gaps
-runs/m4_*/              Claude run logs (JSON, no images)
+assets/                 figures (SVG, no game imagery)
+runs/m4_*/, runs/m5_models/   Claude run logs (JSON, no images)
 ```
 
 ## Built on
@@ -214,6 +298,16 @@ runs/m4_*/              Claude run logs (JSON, no images)
 [PyBoy](https://github.com/Baekalfen/PyBoy) (emulator),
 [pret/pokered](https://github.com/pret/pokered) (RAM names),
 [PokeBench](https://github.com/Biabuyan/pokebench) (task S2).
+
+## How this was made
+
+One person (PI) built ash in about five weeks, with Claude Code as a programming and research
+assistant: it wrote much of the code, ran the experiments and drafted the texts. Every number in
+this README comes from a run log in this repository or from the lab notebook. The list of changes
+is in [CHANGELOG.md](CHANGELOG.md).
+
+To work on it: `uv sync --group dev`, then `tests/check.sh` (seconds) and
+`GBNAV_DEVICE=cpu uv run pytest` (CPU, no ROM needed, the world-model test needs `../eb_jepa`).
 
 ## Citation
 

@@ -1,0 +1,6755 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "forest",
+  "mode": "hints",
+  "legs": "jepa",
+  "ckpt": "runs/jepa_v7/latest.pt",
+  "topo": null,
+  "brain": "claude-code",
+  "model": "claude-sonnet-5-6",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 150,
+  "max_buttons": 6000,
+  "max_cost": 60.0,
+  "out": "runs/m5_models",
+  "pointing": false,
+  "keep_places": false,
+  "no_repel": false,
+  "window": false,
+  "speed": 1
+ },
+ "legs_spec": {
+  "legs": null,
+  "topo": null
+ },
+ "episodes": [
+  {
+   "calls": 86,
+   "buttons": 477,
+   "claude_buttons": 477,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "walk_to": 0,
+   "walk_to_arrived": 0,
+   "remembered": [],
+   "tokens": {
+    "input": 172,
+    "output": 31729,
+    "cache_read": 105655,
+    "cache_write": 153164
+   },
+   "cost": 0.0,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "right",
+       "right",
+       "up"
+      ],
+      "note": "Goal: reach Pewter via Viridian Forest. Appear to be next to a building (likely forest gate, or some house) ; trying its door from below. If it's the gate, go north through it into forest."
+     },
+     "result": "pressed down down right right up",
+     "buttons": 5,
+     "pos": null,
+     "map": 43
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Entered a wrong building (a house, not the gate) in Viridian; exiting via the mat (down). Then head north, don't re-enter this door."
+     },
+     "result": "pressed down",
+     "buttons": 6,
+     "pos": [
+      11,
+      -20
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Exited Viridian school house (door right of city sign). Now walking west of it and north toward Route 2; don't re-enter that door. If an old man blocks the north, may need Oak's parcel."
+     },
+     "result": "pressed left left left up up up up up",
+     "buttons": 14,
+     "pos": [
+      8,
+      -25
+     ],
+     "map": 1
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. At old man/girl in north Viridian; trying to pass on their right. If he stops me, need Oak's parcel: get it at Viridian Mart, take to Oak's lab in Pallet, then return. Don't re-enter school house."
+     },
+     "result": "pressed right up up up up",
+     "buttons": 19,
+     "pos": [
+      9,
+      -29
+     ],
+     "map": 1
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Passed the old man in north Viridian; now heading north to Route 2. Don't re-enter school house."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 25,
+     "pos": [
+      9,
+      -34
+     ],
+     "map": 1
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 / north Viridian, sidestepped a sign going north. Next: find forest gate building. Don't re-enter school house."
+     },
+     "result": "pressed left up up up up up up",
+     "buttons": 32,
+     "pos": [
+      8,
+      -40
+     ],
+     "map": 13
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2, heading north to the forest gate building. Don't re-enter school house."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 38,
+     "pos": [
+      8,
+      -46
+     ],
+     "map": 13
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 heading north to forest gate. Was blocked by fence; trying gap one tile left. Don't re-enter school house."
+     },
+     "result": "pressed left up up up",
+     "buttons": 42,
+     "pos": [
+      7,
+      -49
+     ],
+     "map": 13
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 heading north to forest gate; trees block straight up, going around on the left side. Don't re-enter school house."
+     },
+     "result": "pressed up up left left left up up up",
+     "buttons": 50,
+     "pos": [
+      4,
+      -54
+     ],
+     "map": 13
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 heading north to forest gate, using the white path on the left side of the trees. Don't re-enter school house."
+     },
+     "result": "pressed left up up up up up up",
+     "buttons": 57,
+     "pos": [
+      3,
+      -60
+     ],
+     "map": 13
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 heading north to forest gate. Ledge row blocked upward; going right through grass to gap, then up. Don't re-enter school house."
+     },
+     "result": "pressed right right right right right up up up",
+     "buttons": 65,
+     "pos": [
+      8,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 (or near) heading north to forest gate. Posts/fence block up right of building; exploring left (west) for way north. Don't re-enter school house."
+     },
+     "result": "pressed left left left left left",
+     "buttons": 70,
+     "pos": [
+      3,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Entering the building (likely forest gate) from below; inside, walk north to the far door. Don't re-enter school house."
+     },
+     "result": "pressed up up",
+     "buttons": 72,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In south forest gate building; walking north through far door into the forest."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 80,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In south gate building; stepping right to the north door and up into the forest."
+     },
+     "result": "pressed right up up",
+     "buttons": 83,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Now inside forest, south entrance. Heading north then east (main path goes up the east side). A to advance text, run/fight as needed."
+     },
+     "result": "pressed up up up right right right",
+     "buttons": 89,
+     "pos": [
+      120,
+      -157
+     ],
+     "map": 51
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Inside forest, heading east from south entrance area, then north up the east side. A to advance text, run/fight as needed."
+     },
+     "result": "pressed right right right right right right",
+     "buttons": 95,
+     "pos": [
+      126,
+      -157
+     ],
+     "map": 51
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Inside forest, now at a north-going path on east side (sign to the left, NPC to the right). Going up. A to advance text, run/fight as needed."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 100,
+     "pos": [
+      126,
+      -162
+     ],
+     "map": 51
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Inside forest, east side north-going path. Going up. A to advance text, run/fight as needed."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 106,
+     "pos": [
+      126,
+      -168
+     ],
+     "map": 51
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Inside forest, east side; going up through grass patch. A to advance text, fight as needed. Trainer seen to the right near lower area."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 111,
+     "pos": [
+      126,
+      -173
+     ],
+     "map": 51
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Inside forest, east side, walking north up long grass corridor. A to advance text, fight as needed."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 117,
+     "pos": [
+      126,
+      -179
+     ],
+     "map": 51
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Inside forest, at sign at top of grass corridor; going around sign to the left and north. Trainer to the east. A to advance text, fight as needed."
+     },
+     "result": "pressed up up up left up up up",
+     "buttons": 124,
+     "pos": [
+      125,
+      -185
+     ],
+     "map": 51
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In forest, north of sign in narrow stump corridor, item ball at top (picking it up), then continue north/around. A to advance text, fight as needed."
+     },
+     "result": "pressed up up up a",
+     "buttons": 128,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In forest, north of sign in narrow stump corridor, picking up item ball, then continue north/around. A to advance text, fight as needed."
+     },
+     "result": "pressed a",
+     "buttons": 129,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In forest, north of sign in narrow stump corridor, picked up item ball; advancing text, then continue north/around. Fight as needed."
+     },
+     "result": "pressed a",
+     "buttons": 130,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In forest, north of sign in narrow stump corridor, picked up ANTIDOTE; closing text, then continue north (item ball visible up-right). Fight as needed."
+     },
+     "result": "pressed a a",
+     "buttons": 132,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In forest, got ANTIDOTE in stump corridor; continuing north. Item ball/object up-right. Fight as needed."
+     },
+     "result": "pressed b up up up",
+     "buttons": 136,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 28,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In forest, got ANTIDOTE in stump corridor; walking north up the corridor. Fight as needed."
+     },
+     "result": "pressed up up up up",
+     "buttons": 140,
+     "pos": [
+      125,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 29,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Got ANTIDOTE. Reached top of corridor, now heading west through grass. Fight as needed."
+     },
+     "result": "pressed down left left left left left left",
+     "buttons": 147,
+     "pos": [
+      119,
+      -191
+     ],
+     "map": 51
+    },
+    {
+     "call": 30,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Got ANTIDOTE. In forest, heading west then north up left grass column. Fight as needed."
+     },
+     "result": "pressed left left up up up up up",
+     "buttons": 154,
+     "pos": [
+      117,
+      -196
+     ],
+     "map": 51
+    },
+    {
+     "call": 31,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Got ANTIDOTE. At a stump-topped clearing with tree wall on west; exploring east/north. Fight as needed."
+     },
+     "result": "pressed up up right right right right right right",
+     "buttons": 162,
+     "pos": [
+      123,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 32,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Got ANTIDOTE. In an east-west corridor bounded by stumps; exploring east, then north. Fight as needed."
+     },
+     "result": "pressed right right right right right right",
+     "buttons": 168,
+     "pos": [
+      129,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 33,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Got ANTIDOTE. East end of the east-west corridor is closed to north/east; now following the passage south at the east end. Fight as needed."
+     },
+     "result": "pressed right right down down down down down down",
+     "buttons": 176,
+     "pos": [
+      131,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 34,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Exploring south passage at east end of the top corridor. If it just leads back to the start/dead end, go back and head WEST instead. Fight as needed."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 182,
+     "pos": [
+      131,
+      -186
+     ],
+     "map": 51
+    },
+    {
+     "call": 35,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Exploring south passage at east end of the top corridor. If it just leads back to the start/dead end, go back and head WEST instead. Fight as needed."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 188,
+     "pos": [
+      131,
+      -180
+     ],
+     "map": 51
+    },
+    {
+     "call": 36,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Testing south passage at east end of top corridor (NPC at its top). If screen doesn't change or it's a dead end, go back and head WEST. Fight as needed."
+     },
+     "result": "pressed down down down down",
+     "buttons": 192,
+     "pos": [
+      131,
+      -176
+     ],
+     "map": 51
+    },
+    {
+     "call": 37,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Going down the south passage from east end of top corridor; follow it, then head west/north. Fight as needed."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 198,
+     "pos": [
+      131,
+      -170
+     ],
+     "map": 51
+    },
+    {
+     "call": 38,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "left",
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At bottom of east south passage; a person is here (maybe trainer). After, head west then north. Fight as needed."
+     },
+     "result": "pressed down down down left a",
+     "buttons": 203,
+     "pos": [
+      131,
+      -167
+     ],
+     "map": 51
+    },
+    {
+     "call": 39,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At bottom of east south passage talking to a person (text box opening). After, head west then north. Fight as needed."
+     },
+     "result": "pressed a",
+     "buttons": 204,
+     "pos": [
+      131,
+      -167
+     ],
+     "map": 51
+    },
+    {
+     "call": 40,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At bottom of east south passage, finishing NPC dialogue. After, head west then north. Fight as needed."
+     },
+     "result": "pressed a a",
+     "buttons": 206,
+     "pos": [
+      131,
+      -167
+     ],
+     "map": 51
+    },
+    {
+     "call": 41,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "b"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Closing dialogue with kid at bottom of east south passage (he's right of me... ). After, head west then north. Fight as needed."
+     },
+     "result": "pressed a a b",
+     "buttons": 209,
+     "pos": [
+      131,
+      -167
+     ],
+     "map": 51
+    },
+    {
+     "call": 42,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Now leaving the bottom of the east passage (kid there), heading west then north. Fight as needed."
+     },
+     "result": "pressed up left left left left up up up",
+     "buttons": 217,
+     "pos": [
+      127,
+      -171
+     ],
+     "map": 51
+    },
+    {
+     "call": 43,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Now walking north up a grass column west of the east passage. Fight as needed."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 223,
+     "pos": [
+      127,
+      -177
+     ],
+     "map": 51
+    },
+    {
+     "call": 44,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Walking north up grass column west of east passage; trainer/NPC seen at top right. Fight as needed."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 228,
+     "pos": [
+      127,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 45,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At a sign in the forest; going left of it then north up the path. Fight as needed."
+     },
+     "result": "pressed left left up up up up up up",
+     "buttons": 236,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 46,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Going north up stump path; picking up item ball at top, then continue north/west. Fight as needed."
+     },
+     "result": "pressed up up up right right a",
+     "buttons": 242,
+     "pos": [
+      127,
+      -191
+     ],
+     "map": 51
+    },
+    {
+     "call": 47,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At a junction at top of stump corridor; trying west. If blocked, try the open area east/north. Fight as needed."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 248,
+     "pos": [
+      121,
+      -191
+     ],
+     "map": 51
+    },
+    {
+     "call": 48,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Went west through grass patch then north along left side of stumps. Fight as needed."
+     },
+     "result": "pressed left left left up up up up up up",
+     "buttons": 257,
+     "pos": [
+      118,
+      -197
+     ],
+     "map": 51
+    },
+    {
+     "call": 49,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Came north from grass into corridor under a stump row; now exploring east along it. Fight as needed."
+     },
+     "result": "pressed up right right right right right right",
+     "buttons": 264,
+     "pos": [
+      124,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 50,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. In corridor between two stump rows, exploring east along it. Fight as needed."
+     },
+     "result": "pressed right right right right right right",
+     "buttons": 270,
+     "pos": [
+      130,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 51,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Reached east end of a top corridor (came from west); now going down the path on its east end. Fight as needed."
+     },
+     "result": "pressed right down down down down down down",
+     "buttons": 277,
+     "pos": [
+      131,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 52,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Came east along a top corridor; now going down the path on its east end (through grass), then look for way west. Fight as needed."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 283,
+     "pos": [
+      131,
+      -186
+     ],
+     "map": 51
+    },
+    {
+     "call": 53,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Came east along a top corridor; going down the east-end grass path, then look for way west. Fight as needed."
+     },
+     "result": "pressed down down down down down down left left",
+     "buttons": 291,
+     "pos": [
+      131,
+      -180
+     ],
+     "map": 51
+    },
+    {
+     "call": 54,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At east side; found opening going WEST next to an NPC, trying it. South path below NPC probably leads back toward entrance. Fight as needed."
+     },
+     "result": "pressed up up left left left left",
+     "buttons": 297,
+     "pos": [
+      127,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 55,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Heading north up the corridor west of the sign (column left of the sign). Fight as needed."
+     },
+     "result": "pressed left left up up up up up up",
+     "buttons": 305,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 56,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Walking north up stump corridor; top opens into wide area with grass to the upper left. Then head west/north-west. Fight as needed."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 311,
+     "pos": [
+      125,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 57,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At top of stump corridor, now heading west through grass, then north/west. Fight as needed."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 317,
+     "pos": [
+      119,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 58,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Past stump corridor, now going west 2 then north through grass. Fight as needed."
+     },
+     "result": "pressed left left up up up up up up",
+     "buttons": 325,
+     "pos": [
+      117,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 59,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At top, tree column blocks west, so going down, then west, then north. Fight as needed."
+     },
+     "result": "pressed left down down down down down down",
+     "buttons": 332,
+     "pos": [
+      116,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 60,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At top, tree column blocks west, so going down, then west, then north. Fight as needed."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 338,
+     "pos": [
+      116,
+      -186
+     ],
+     "map": 51
+    },
+    {
+     "call": 61,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At top, tree column blocks west, so going down, then west, then north. Fight as needed."
+     },
+     "result": "pressed down down down down left left left left left left",
+     "buttons": 348,
+     "pos": [
+      111,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 62,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Middle section: stumps wall to west at this spot, trees below; exploring east to find a way down, then west, then north. Fight as needed."
+     },
+     "result": "pressed right right right right right right",
+     "buttons": 354,
+     "pos": [
+      117,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 63,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. At turn 63 was in a spot with stump wall to EAST, trees south; going west then north up a path. Fight as needed."
+     },
+     "result": "pressed left left left up up up up up up",
+     "buttons": 363,
+     "pos": [
+      114,
+      -184
+     ],
+     "map": 51
+    },
+    {
+     "call": 64,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Turn 64: in grass corridor with stumps on both sides, central trees; going north through left grass. Fight as needed."
+     },
+     "result": "pressed left up up up up up up",
+     "buttons": 370,
+     "pos": [
+      113,
+      -190
+     ],
+     "map": 51
+    },
+    {
+     "call": 65,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Turn 65: in grass corridor, stumps left, tree column right; going north. Fight as needed."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 376,
+     "pos": [
+      113,
+      -196
+     ],
+     "map": 51
+    },
+    {
+     "call": 66,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Turn 66: reached stump wall at top of corridor; heading west along it. Fight as needed."
+     },
+     "result": "pressed up up up left left left left left left",
+     "buttons": 385,
+     "pos": [
+      107,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 67,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Turn 67: at top stump wall, west blocked by trees; now heading south along the west side corridor, then look for way west. Fight as needed."
+     },
+     "result": "pressed left down down down down down down",
+     "buttons": 392,
+     "pos": [
+      106,
+      -193
+     ],
+     "map": 51
+    },
+    {
+     "call": 68,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Turn 68: heading south in grass corridor on west side (trees on left, stumps on right), then look for way west. Fight as needed."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 398,
+     "pos": [
+      106,
+      -187
+     ],
+     "map": 51
+    },
+    {
+     "call": 69,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Turn 69: heading south in grass corridor on west side (trees on left, stumps on right), then look for way west. Fight as needed."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 404,
+     "pos": [
+      106,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 70,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Turn 70: in grass corridor, heading down then west into path south of the tree column. Trainer seen west beyond stumps. Fight as needed."
+     },
+     "result": "pressed down down down left left left",
+     "buttons": 410,
+     "pos": [
+      103,
+      -178
+     ],
+     "map": 51
+    },
+    {
+     "call": 71,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. Turn 71: now in the western grass corridor between two stump columns, heading north; trainer/NPC just above. Fight as needed, then keep going up."
+     },
+     "result": "pressed left up up up",
+     "buttons": 414,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 72,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. In western grass corridor between stump columns, heading north; NPC directly above me, talking with A. Fight as needed, then keep going up."
+     },
+     "result": "pressed a",
+     "buttons": 415,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 73,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. In western grass corridor between stump columns, heading north; NPC (trainer) directly above me, advancing dialog with A. Fight as needed, then keep going up."
+     },
+     "result": "pressed a",
+     "buttons": 416,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 74,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit is north-west). Got ANTIDOTE. In western grass corridor between stump columns, heading north; NPC (trainer) directly above me, advancing dialog with A. Fight as needed, then keep going up."
+     },
+     "result": "pressed a",
+     "buttons": 417,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 75,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit north-west). Got ANTIDOTE. In western grass corridor between stump columns, heading north; talking to NPC above me, advance with A. Then keep going up (walk around if NPC blocks)."
+     },
+     "result": "pressed a",
+     "buttons": 418,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 76,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit north-west). Got ANTIDOTE. In western grass corridor between stump columns, heading north; NPC above me talking, advance with A until box closes. Then keep going up (walk around if NPC blocks)."
+     },
+     "result": "pressed a a",
+     "buttons": 420,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 77,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit north-west). Got ANTIDOTE. In western grass corridor between stump columns, heading north; NPC above me talking (\"can find stuff on...\"), advance with A/B until box closes (don't re-talk: use B after). Then go up, walking around NPC if blocking."
+     },
+     "result": "pressed a a",
+     "buttons": 422,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 78,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit north-west). Got ANTIDOTE. In western grass corridor between stump columns, heading north; closing NPC text with B. Then go up, walking around NPC if blocking (don't press A on him)."
+     },
+     "result": "pressed b b",
+     "buttons": 424,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 79,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b",
+       "b",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit north-west). Got ANTIDOTE. In western 2-wide grass corridor between stump columns. NPC was directly above me; after closing text with B, step left and go up past him (don't press A on him)."
+     },
+     "result": "pressed b b b b left up up up",
+     "buttons": 432,
+     "pos": [
+      101,
+      -184
+     ],
+     "map": 51
+    },
+    {
+     "call": 80,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit north-west). Got ANTIDOTE. In western 2-wide grass corridor between stump columns, walking up in right column past NPC. If a battle/text appears, handle it."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 438,
+     "pos": [
+      101,
+      -190
+     ],
+     "map": 51
+    },
+    {
+     "call": 81,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit north-west). Got ANTIDOTE. In western 2-wide grass corridor between stump columns, continuing up. If battle/text appears, handle it."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 444,
+     "pos": [
+      101,
+      -196
+     ],
+     "map": 51
+    },
+    {
+     "call": 82,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest (exit north-west). Got ANTIDOTE. In western 2-wide corridor between stump columns, passing a sign, continuing up. If battle/text appears, handle it."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 450,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 83,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. Got ANTIDOTE. Now inside a gate building (likely forest NORTH gate if I came from the forest); walking up to exit north to Route 2, then up to Pewter. If it turns out to be the south gate, continue up into the forest."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 458,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 84,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. Got ANTIDOTE. In a gate building at its top wall; trying column 5 up to find the north exit. If the screen doesn't change, check whether it's another building/need a different exit."
+     },
+     "result": "pressed right up up",
+     "buttons": 461,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 85,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. Through the forest and out the north gate; now on Route 2 north. Heading up and right toward Pewter City."
+     },
+     "result": "pressed up up right right right right right up up up",
+     "buttons": 471,
+     "pos": [
+      8,
+      -103
+     ],
+     "map": 13
+    },
+    {
+     "call": 86,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. Out of forest, on Route 2 north. Walking north up the path toward Pewter City."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 477,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 390.5066487789154
+    }
+   ]
+  },
+  {
+   "calls": 65,
+   "buttons": 298,
+   "claude_buttons": 298,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "walk_to": 0,
+   "walk_to_arrived": 0,
+   "remembered": [],
+   "tokens": {
+    "input": 130,
+    "output": 19933,
+    "cache_read": 81432,
+    "cache_write": 107667
+   },
+   "cost": 0.0,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> forest gate -> Viridian Forest -> Pewter. Started next to a house with sign (likely Viridian City). Exploring north."
+     },
+     "result": "pressed up up up up",
+     "buttons": 4,
+     "pos": [
+      9,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> forest gate -> Viridian Forest -> Pewter. Walking north past a house (tree-lined left edge). Check progress after moving up."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 9,
+     "pos": [
+      9,
+      -31
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> forest gate -> Viridian Forest -> Pewter. In north Viridian, passing sign by dodging left, continuing up."
+     },
+     "result": "pressed up up up left up up up up",
+     "buttons": 17,
+     "pos": [
+      8,
+      -38
+     ],
+     "map": 13
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> forest gate -> Viridian Forest -> Pewter. At north edge of Viridian, heading up into Route 2. In battle: run."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 23,
+     "pos": [
+      8,
+      -44
+     ],
+     "map": 13
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "left",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> forest gate -> Viridian Forest -> Pewter. At north edge of Viridian, probing gap in post fence (gray bar left of path). In battle: run."
+     },
+     "result": "pressed up up left up up",
+     "buttons": 28,
+     "pos": [
+      7,
+      -48
+     ],
+     "map": 13
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> forest gate -> Viridian Forest -> Pewter. Passed the fence gap; now on Route 2 heading north (trees ahead, going left then up). In battle: run."
+     },
+     "result": "pressed up up up left left up up up",
+     "buttons": 36,
+     "pos": [
+      5,
+      -52
+     ],
+     "map": 13
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> forest gate -> Viridian Forest -> Pewter. On Route 2, going around trees on their left side, heading north. In battle: run."
+     },
+     "result": "pressed left up up up up up up",
+     "buttons": 43,
+     "pos": [
+      4,
+      -58
+     ],
+     "map": 13
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> forest gate -> Viridian Forest -> Pewter. On Route 2, heading north through grass; gap in the ledge/rock row at top right. In battle: run."
+     },
+     "result": "pressed up up right right right right up up up",
+     "buttons": 52,
+     "pos": [
+      8,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: north to forest gate -> Viridian Forest -> Pewter. On Route 2; building top-left is likely the forest gate, walking left to find its door. In battle: run."
+     },
+     "result": "pressed left left left left",
+     "buttons": 56,
+     "pos": [
+      4,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: forest gate -> Viridian Forest -> Pewter. Entering gate door on Route 2; inside, walk up to the forest. In battle: run."
+     },
+     "result": "pressed left up up up",
+     "buttons": 60,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Inside south gate building, walking up to exit into forest. In battle: run."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 66,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In south gate building, trying door at top (one tile right). In battle: run."
+     },
+     "result": "pressed right up up",
+     "buttons": 69,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Now inside forest at south entrance. Head east then north (maze). In battle: run."
+     },
+     "result": "pressed up up up right right right",
+     "buttons": 75,
+     "pos": [
+      120,
+      -157
+     ],
+     "map": 51
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Inside forest near south entrance. Head east then north (maze). In battle: run."
+     },
+     "result": "pressed right right right right right right",
+     "buttons": 81,
+     "pos": [
+      126,
+      -157
+     ],
+     "map": 51
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest near south entrance, passing NPC/sign, going north. Maze: east then north then west. In battle: run."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 86,
+     "pos": [
+      126,
+      -162
+     ],
+     "map": 51
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, on north path from south area (tree stumps on left). Going north. Maze: east then north then west. In battle: run."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 92,
+     "pos": [
+      126,
+      -168
+     ],
+     "map": 51
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, going north through grass column (trainer to the lower right at that spot). Maze: east then north then west. In battle: run (trainer battles: fight with A)."
+     },
+     "result": "pressed up up up up",
+     "buttons": 96,
+     "pos": [
+      126,
+      -172
+     ],
+     "map": 51
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, going north through grass column. Maze: east then north then west. In battle: run (trainer battles: fight with A)."
+     },
+     "result": "pressed up up up up",
+     "buttons": 100,
+     "pos": [
+      126,
+      -176
+     ],
+     "map": 51
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, going north through grass column. Maze: east then north then west. In battle: run (trainer battles: fight with A)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 106,
+     "pos": [
+      126,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, passed a sign, going north on path left of it. Maze: east then north then west. In battle: run (trainer battles: fight with A)."
+     },
+     "result": "pressed left up up up up up",
+     "buttons": 112,
+     "pos": [
+      125,
+      -187
+     ],
+     "map": 51
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, picking up item ball just north, then continue north. Maze: east then north then west. In battle: run (trainer battles: fight with A)."
+     },
+     "result": "pressed up a",
+     "buttons": 114,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, picking up item ball just north (textbox open), then continue north. Maze: east then north then west. In battle: run (trainer battles: fight with A)."
+     },
+     "result": "pressed a",
+     "buttons": 115,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, textbox open (item/text \"RE...\"), advance then continue north. Maze: east then north then west. In battle: run (trainer battles: fight with A)."
+     },
+     "result": "pressed a",
+     "buttons": 116,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Was picking up item (ANTIDOTE); closing textbox, then continue north. Maze: east then north then west. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed a a",
+     "buttons": 118,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Got ANTIDOTE, closing textbox. Then continue north. Maze: east then north then west. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed b b",
+     "buttons": 120,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "b"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Closing ANTIDOTE textbox, then continue north. Maze: east then north then west. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed a b",
+     "buttons": 122,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, walking north up a stump corridor. Maze: east then north then west. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed up up up up",
+     "buttons": 126,
+     "pos": [
+      125,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 28,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest; reached top of stump corridor, now heading east, then north, then west. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed right right right right right right",
+     "buttons": 132,
+     "pos": [
+      131,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 29,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In forest, east side, going north up the stump corridor, then west. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 138,
+     "pos": [
+      131,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 30,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. At top of east stump corridor, now going west along top. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed up left left left left left left",
+     "buttons": 145,
+     "pos": [
+      125,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 31,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. At top of east stump corridor, going west along top. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 151,
+     "pos": [
+      119,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 32,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Went west along top of east stump area, now heading down the corridor west of it. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed left left left down down down down down down",
+     "buttons": 160,
+     "pos": [
+      116,
+      -193
+     ],
+     "map": 51
+    },
+    {
+     "call": 33,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Heading down the corridor west of the east stump area; then go west and up to the NW exit. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 166,
+     "pos": [
+      116,
+      -187
+     ],
+     "map": 51
+    },
+    {
+     "call": 34,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Heading down the grass corridor west of the east stump area; then go west and up to the NW exit. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 172,
+     "pos": [
+      116,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 35,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. At bottom of forest, going west then up the corridor, heading to NW exit. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed left left up up up up up up",
+     "buttons": 180,
+     "pos": [
+      114,
+      -184
+     ],
+     "map": 51
+    },
+    {
+     "call": 36,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In a grass corridor with trees in middle; going around left of the tree and up, heading to NW exit. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed left up up up up up",
+     "buttons": 186,
+     "pos": [
+      113,
+      -189
+     ],
+     "map": 51
+    },
+    {
+     "call": 37,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In grass corridor left of a tree column, walking up toward NW exit. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 192,
+     "pos": [
+      113,
+      -195
+     ],
+     "map": 51
+    },
+    {
+     "call": 38,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In grass corridor left of a tree column, walking up toward NW exit. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 198,
+     "pos": [
+      113,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 39,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Reached north edge of forest (stumps), now walking left to find NW exit. Wild battle: run; trainer battle: fight with A."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 204,
+     "pos": [
+      107,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 40,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. At north edge, tree column to west; going down the corridor to get around it, then left and up to NW exit. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed left down down down down down down",
+     "buttons": 211,
+     "pos": [
+      106,
+      -193
+     ],
+     "map": 51
+    },
+    {
+     "call": 41,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. At north edge, tree column to west; going down the corridor to get around it, then left and up to NW exit. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 217,
+     "pos": [
+      106,
+      -187
+     ],
+     "map": 51
+    },
+    {
+     "call": 42,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. At north edge, tree column to west; going down the corridor to get around it, then left and up to NW exit. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 223,
+     "pos": [
+      106,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 43,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. Going around south end of tree column, then left and up to NW exit (trainer visible west). Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed down down down left left left left",
+     "buttons": 230,
+     "pos": [
+      102,
+      -178
+     ],
+     "map": 51
+    },
+    {
+     "call": 44,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area, grass corridor between stump columns, going north toward trainer/exit. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed up up up",
+     "buttons": 233,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 45,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area, grass corridor between stump columns, trainer directly above me; talking/fighting. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed a",
+     "buttons": 234,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 46,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area, grass corridor between stump columns, trainer directly above me; advancing dialog. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed a",
+     "buttons": 235,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 47,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area, grass corridor between stump columns, trainer directly above me; advancing dialog. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed a",
+     "buttons": 236,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 48,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area, grass corridor between stump columns, talking to NPC/trainer directly above me; advancing dialog. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed a",
+     "buttons": 237,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 49,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area grass corridor between stump columns; advancing NPC dialog (hint about items). After text closes, continue north (go around NPC). Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed a a",
+     "buttons": 239,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 50,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area grass corridor between stump columns; finishing NPC dialog. After text closes, continue north (go around NPC if needed). Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed a a",
+     "buttons": 241,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 51,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area grass corridor between stump columns; finishing NPC dialog/battle start. After text closes, continue north. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed a",
+     "buttons": 242,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 52,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area grass corridor between stump columns; NPC dialog \"I'm lo...\" (maybe trainer). After text closes, continue north. Wild battle: run; trainer: fight with A."
+     },
+     "result": "pressed a",
+     "buttons": 243,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 53,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area grass corridor between stump columns; trainer dialog \"I'm looking for t...\" Advance text, fight with A. After, continue north. Wild battle: run."
+     },
+     "result": "pressed a a",
+     "buttons": 245,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 54,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area grass corridor between stump columns; NPC/trainer dialog (\"...the stuff I d...\"). Advance text with A; if battle, fight with A. If dialog repeats, stop pressing A (press b) and walk on. After, continue north. Wild battle: run."
+     },
+     "result": "pressed a a",
+     "buttons": 247,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 55,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area, 2-wide grass corridor between stump columns; NPC dialog finished, stepping left around them and going north (exit is NW, press up). Don't talk to them again. Wild battle: run."
+     },
+     "result": "pressed left up up up up up",
+     "buttons": 253,
+     "pos": [
+      101,
+      -186
+     ],
+     "map": 51
+    },
+    {
+     "call": 56,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area at west edge, grass corridor between stump columns, going north to exit (NW, press up). Don't talk to NPC below. Wild battle: run."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 259,
+     "pos": [
+      101,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 57,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian Forest -> Pewter. In NW area at west edge, grass corridor between stump columns, going north to exit (NW, press up). Don't talk to NPC below. Wild battle: run."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 265,
+     "pos": [
+      101,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 58,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. At forest north exit (NW), pressing up to leave. Then through gate building going up, then Route 2 north to Pewter. Wild battle: run."
+     },
+     "result": "pressed up up up up",
+     "buttons": 269,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 59,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. Inside north gate building, walking up to exit onto Route 2 north, then continue north to Pewter. Wild battle: run."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 277,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 60,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In north gate building, near top wall; exit onto Route 2 north then go north. If up is blocked, try right/left then up. Wild battle: run."
+     },
+     "result": "pressed up up",
+     "buttons": 279,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 61,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In a gate building at top wall (was at column left of the wall object); trying right+up to exit north. If it fails, check other columns. Wild battle: run."
+     },
+     "result": "pressed right up up",
+     "buttons": 282,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 62,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. Exited a gate building northward, now outside (likely Route 2 north). Heading north. Wild battle: run."
+     },
+     "result": "pressed up up up",
+     "buttons": 285,
+     "pos": [
+      3,
+      -101
+     ],
+     "map": 13
+    },
+    {
+     "call": 63,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. On Route 2 north, in tall grass, heading north. Wild battle: run."
+     },
+     "result": "pressed up up up",
+     "buttons": 288,
+     "pos": [
+      3,
+      -104
+     ],
+     "map": 13
+    },
+    {
+     "call": 64,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. On Route 2, trees blocked north in grass; going right around them then up toward forest gate. Wild battle: run."
+     },
+     "result": "pressed right right right right right up up up",
+     "buttons": 296,
+     "pos": [
+      8,
+      -107
+     ],
+     "map": 13
+    },
+    {
+     "call": 65,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. On Route 2, walking north up path between trees toward forest gate. Wild battle: run."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 298,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 255.50065183639526
+    }
+   ]
+  },
+  {
+   "calls": 59,
+   "buttons": 359,
+   "claude_buttons": 359,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "walk_to": 0,
+   "walk_to_arrived": 0,
+   "remembered": [],
+   "tokens": {
+    "input": 118,
+    "output": 20686,
+    "cache_read": 73974,
+    "cache_write": 101507
+   },
+   "cost": 0.0,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian City -> Route 2 -> forest gate -> Viridian Forest -> Pewter. Start: next to a house with fence; walking north to explore."
+     },
+     "result": "pressed up up up up",
+     "buttons": 4,
+     "pos": [
+      9,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian City -> Route 2 -> forest gate -> Viridian Forest -> Pewter. Walking north, passing left of a house (NPC + bird to the left)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 10,
+     "pos": [
+      9,
+      -32
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian City -> Route 2 -> forest gate -> Viridian Forest -> Pewter. Heading north past a sign (went left of it) toward Route 2."
+     },
+     "result": "pressed up left up up up up up up",
+     "buttons": 18,
+     "pos": [
+      8,
+      -39
+     ],
+     "map": 13
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian City -> Route 2 -> forest gate -> Viridian Forest -> Pewter. At north edge of Viridian, walking up into Route 2."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 24,
+     "pos": [
+      8,
+      -45
+     ],
+     "map": 13
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "left",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian -> Route 2 -> forest gate -> Forest -> Pewter. Testing gap in tree row (maybe ledge, blocks northward). If blocked, look west/elsewhere for way north."
+     },
+     "result": "pressed up left up up",
+     "buttons": 28,
+     "pos": [
+      7,
+      -48
+     ],
+     "map": 13
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian -> Route 2 -> forest gate -> Forest -> Pewter. Passed north through the gap in tree row. Now heading up-left where top tree row ends."
+     },
+     "result": "pressed up up up left left up up up",
+     "buttons": 36,
+     "pos": [
+      5,
+      -52
+     ],
+     "map": 13
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian -> Route 2 -> forest gate -> Forest -> Pewter. On Route 2 area, going around the tree block via its left side, heading north."
+     },
+     "result": "pressed left up up up up up up",
+     "buttons": 43,
+     "pos": [
+      4,
+      -58
+     ],
+     "map": 13
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian -> Route 2 -> forest gate -> Forest -> Pewter. On Route 2 in tall grass; a rock/fence row blocks north except a gap on the right (east). Heading there, then north."
+     },
+     "result": "pressed up up right right right right up up up",
+     "buttons": 52,
+     "pos": [
+      8,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Viridian -> Route 2 -> forest gate -> Forest -> Pewter. On Route 2, a building is at upper-left (maybe the forest gate or a house); walking left to find its door."
+     },
+     "result": "pressed left left left left",
+     "buttons": 56,
+     "pos": [
+      4,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian -> Route 2 -> forest gate -> Forest -> Pewter. Entering the gate building door now; inside, walk up to the north door into the forest."
+     },
+     "result": "pressed left up up",
+     "buttons": 59,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian -> Forest -> Pewter. Inside south gate building, walking north through the top door into Viridian Forest."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 67,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Viridian -> Forest -> Pewter. In south gate building, stepping right and up into the top door to enter Viridian Forest."
+     },
+     "result": "pressed right up up",
+     "buttons": 70,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: reach Pewter. Now INSIDE Viridian Forest (south entrance). Heading east then north, then eventually west to the north-west exit."
+     },
+     "result": "pressed up up up right right right right",
+     "buttons": 77,
+     "pos": [
+      121,
+      -157
+     ],
+     "map": 51
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, near south entrance. Heading east then north up the right side, then west to the north-west exit."
+     },
+     "result": "pressed right right right right right right",
+     "buttons": 83,
+     "pos": [
+      127,
+      -157
+     ],
+     "map": 51
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, south part. Heading east then north up the right side, then west to the north-west exit. NPC seen at top of the path just west of the grass patch."
+     },
+     "result": "pressed right right right right right",
+     "buttons": 88,
+     "pos": [
+      132,
+      -157
+     ],
+     "map": 51
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, south part. Hit east dead end (stumps on right, trees above) in a grass patch; now going to top of grass and west looking for a way north."
+     },
+     "result": "pressed up up up left left left left",
+     "buttons": 95,
+     "pos": [
+      128,
+      -160
+     ],
+     "map": 51
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, south part. Hit east dead end earlier. Found open path going north, just west of an NPC (beside grass patch); walking up it now."
+     },
+     "result": "pressed down left left up up up up up",
+     "buttons": 103,
+     "pos": [
+      126,
+      -164
+     ],
+     "map": 51
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest. Hit east dead end earlier. Now walking north up open path (west of trees); trainer seen to the upper right. Press a if text appears."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 108,
+     "pos": [
+      126,
+      -169
+     ],
+     "map": 51
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, walking north up a grass corridor. Hit east dead end earlier. Press a if text appears; if battle, fight (a)."
+     },
+     "result": "pressed up up up up",
+     "buttons": 112,
+     "pos": [
+      126,
+      -173
+     ],
+     "map": 51
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, walking north up a grass corridor. Hit east dead end earlier. Press a if text appears; if battle, fight (a)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 118,
+     "pos": [
+      126,
+      -179
+     ],
+     "map": 51
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, came north up a grass corridor into a clearing with a sign at top and an NPC to the east. Hit east dead end earlier. Press a if text appears; if battle, fight (a)."
+     },
+     "result": "pressed up up up",
+     "buttons": 121,
+     "pos": [
+      126,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, going north past a sign (path between stumps, left of sign). NPC to the east of sign. Hit east dead end earlier. Press a if text appears; if battle, fight (a)."
+     },
+     "result": "pressed left up up up up up",
+     "buttons": 127,
+     "pos": [
+      125,
+      -187
+     ],
+     "map": 51
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "a"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, going north in corridor lined with stumps, above the sign. Picking up item ball 2 tiles up (then close text with a, continue north). Hit east dead end earlier. If battle, fight (a)."
+     },
+     "result": "pressed up a",
+     "buttons": 129,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, going north in corridor lined with stumps, above the sign. Picking up item ball right above me (close text with a, then continue north). Hit east dead end earlier. If battle, fight (a)."
+     },
+     "result": "pressed a",
+     "buttons": 130,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, going north in corridor lined with stumps, above the sign. Closing text box (item/sign) then continue north. Hit east dead end earlier. If battle, fight (a)."
+     },
+     "result": "pressed a a",
+     "buttons": 132,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, picked up Antidote in stump corridor, continuing north. Hit east dead end earlier. If battle, fight (a)."
+     },
+     "result": "pressed b up up up up",
+     "buttons": 137,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "a"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, got Antidote earlier; now grabbing item ball at top of stump corridor, then continue north/west. Hit east dead end earlier. If battle, fight (a)."
+     },
+     "result": "pressed up up up right right a",
+     "buttons": 143,
+     "pos": [
+      127,
+      -191
+     ],
+     "map": 51
+    },
+    {
+     "call": 28,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, got Antidote earlier. Now exploring open path to the right then north; after that head north/west. If battle, fight (a)."
+     },
+     "result": "pressed right right right right up up up up",
+     "buttons": 151,
+     "pos": [
+      131,
+      -195
+     ],
+     "map": 51
+    },
+    {
+     "call": 29,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, got Antidote earlier. Going north up east corridor (tree stumps on right edge); at top head west. If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 159,
+     "pos": [
+      131,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 30,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: reach Pewter. INSIDE Viridian Forest, got Antidote earlier. Reached top of east corridor, now heading west along top. If battle, fight (a)."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 165,
+     "pos": [
+      125,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 31,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, at top of east part heading west along top corridor. If battle, fight (a)."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 171,
+     "pos": [
+      119,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 32,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, finished top corridor westward, now going down the corridor west of it. If battle, fight (a)."
+     },
+     "result": "pressed left left down down down down down down",
+     "buttons": 179,
+     "pos": [
+      117,
+      -193
+     ],
+     "map": 51
+    },
+    {
+     "call": 33,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, finished top corridor westward, now going down the corridor west of it (in grass). If battle, fight (a)."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 185,
+     "pos": [
+      117,
+      -187
+     ],
+     "map": 51
+    },
+    {
+     "call": 34,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, finished top corridor westward, now going down the corridor west of it (in grass). If battle, fight (a)."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 191,
+     "pos": [
+      117,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 35,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, at bottom of a western section; now heading west and then north up an open path. If battle, fight (a)."
+     },
+     "result": "pressed left left up up up up up up",
+     "buttons": 199,
+     "pos": [
+      115,
+      -184
+     ],
+     "map": 51
+    },
+    {
+     "call": 36,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, western section; tree blocked path, going north through grass to its right. If battle, fight (a)."
+     },
+     "result": "pressed right right up up up up",
+     "buttons": 205,
+     "pos": [
+      117,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 37,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, western section, walking north through grass. If battle, fight (a)."
+     },
+     "result": "pressed up up up up",
+     "buttons": 209,
+     "pos": [
+      117,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 38,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, western section, walking north. If battle, fight (a)."
+     },
+     "result": "pressed up up up up",
+     "buttons": 213,
+     "pos": [
+      117,
+      -196
+     ],
+     "map": 51
+    },
+    {
+     "call": 39,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest; fence blocks north here, heading east along it to find way. If battle, fight (a)."
+     },
+     "result": "pressed up up up right right right right right",
+     "buttons": 221,
+     "pos": [
+      122,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 40,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest at top edge; exit is in NW corner, so heading west along top. If battle, fight (a)."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 227,
+     "pos": [
+      116,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 41,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest; at top edge a tree column blocks west, so going south along its east side to find a way west, then north to the NW exit. If battle, fight (a)."
+     },
+     "result": "pressed down down down down down down down down",
+     "buttons": 235,
+     "pos": [
+      116,
+      -191
+     ],
+     "map": 51
+    },
+    {
+     "call": 42,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest; a tree column blocks west, going south along its east side to find a gap west, then north to NW exit. If battle, fight (a)."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 241,
+     "pos": [
+      116,
+      -185
+     ],
+     "map": 51
+    },
+    {
+     "call": 43,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest; a tree column blocked west, went south to open path, now heading west, then north to NW exit. If battle, fight (a)."
+     },
+     "result": "pressed down down down left left left left left left",
+     "buttons": 250,
+     "pos": [
+      111,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 44,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest; at stump column (west blocked), now going north through grass, then toward NW exit. If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 256,
+     "pos": [
+      111,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 45,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest; going north through grass right of stump column, then toward NW exit. If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 262,
+     "pos": [
+      111,
+      -194
+     ],
+     "map": 51
+    },
+    {
+     "call": 46,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, going north right of stump column, then head west to NW exit. If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 268,
+     "pos": [
+      111,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 47,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, at north edge (stump row), heading west to NW exit. If battle, fight (a)."
+     },
+     "result": "pressed left left left left left left left left",
+     "buttons": 276,
+     "pos": [
+      106,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 48,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, north edge; a tree wall separates me from the west corridor (sign, leads to NW exit). Going south along this corridor to find a way west, then north. If battle, fight (a)."
+     },
+     "result": "pressed down down down down down down down down",
+     "buttons": 284,
+     "pos": [
+      106,
+      -191
+     ],
+     "map": 51
+    },
+    {
+     "call": 49,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, north edge; a tree wall separates me from the west corridor (sign, leads to NW exit). Going south along this corridor to find a way west, then north. If battle, fight (a)."
+     },
+     "result": "pressed down down down down down down down down",
+     "buttons": 292,
+     "pos": [
+      106,
+      -183
+     ],
+     "map": 51
+    },
+    {
+     "call": 50,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest; a tree/stump wall separates me from the west corridor (leads to NW exit). Going south along this grass corridor to find a gap west, then north. If battle, fight (a)."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 298,
+     "pos": [
+      106,
+      -177
+     ],
+     "map": 51
+    },
+    {
+     "call": 51,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest; reached an open path with a sign at the south of this grass corridor. Now heading west to find the west corridor, then north (leads to NW exit). If battle, fight (a)."
+     },
+     "result": "pressed down down left left left left left left",
+     "buttons": 306,
+     "pos": [
+      101,
+      -175
+     ],
+     "map": 51
+    },
+    {
+     "call": 52,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest, now at west edge (stumps/black on left) near a sign in the south-west. Going north up west corridor (leads to NW exit). If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 312,
+     "pos": [
+      101,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 53,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest west corridor between stumps, going north (leads to NW exit). NPC was just up-right of me. If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 318,
+     "pos": [
+      101,
+      -187
+     ],
+     "map": 51
+    },
+    {
+     "call": 54,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest west corridor between stumps, going north (leads to NW exit). Keep going up. If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 326,
+     "pos": [
+      101,
+      -195
+     ],
+     "map": 51
+    },
+    {
+     "call": 55,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In Viridian Forest west corridor between stumps, going north (leads to NW exit), near a sign. Keep going up. If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 332,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 56,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. Got through Viridian Forest; now in north gate building (presumably), walking up to exit onto Route 2 north. Then keep going north to Pewter. If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 340,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 57,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. In north gate building; door at top, one tile right of where I was. After exiting onto Route 2 north, keep going north to Pewter. If battle, fight (a)."
+     },
+     "result": "pressed right up up",
+     "buttons": 343,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 58,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. Out of forest, on Route 2 north. Going up through grass, then right around the patterned block, then north. If battle, fight (a)."
+     },
+     "result": "pressed up up right right right right right up up up",
+     "buttons": 353,
+     "pos": [
+      8,
+      -103
+     ],
+     "map": 13
+    },
+    {
+     "call": 59,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: reach Pewter. On Route 2 north, heading north through gap in trees toward Pewter. If battle, fight (a)."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 359,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 254.20303440093994
+    }
+   ]
+  },
+  {
+   "calls": 46,
+   "buttons": 272,
+   "claude_buttons": 272,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "walk_to": 0,
+   "walk_to_arrived": 0,
+   "remembered": [],
+   "tokens": {
+    "input": 92,
+    "output": 19030,
+    "cache_read": 57815,
+    "cache_write": 76945
+   },
+   "cost": 0.0,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "right",
+       "right",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Start: beside a building (door to my lower right), sign at lower left. Trying to enter building to see if it is the forest gate."
+     },
+     "result": "pressed down down right right up",
+     "buttons": 5,
+     "pos": null,
+     "map": 43
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. The building I entered in Viridian is not the forest gate (a house/school); exiting by pressing down on the mat. Then head north to Route 2."
+     },
+     "result": "pressed down",
+     "buttons": 6,
+     "pos": [
+      11,
+      -20
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Exited a Viridian house (not the gate). Walking west of it then north toward Route 2."
+     },
+     "result": "pressed left left left up up up up up",
+     "buttons": 14,
+     "pos": [
+      8,
+      -25
+     ],
+     "map": 1
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In Viridian City, going north (between tree column on west and houses) toward Route 2."
+     },
+     "result": "pressed right up up up up up",
+     "buttons": 20,
+     "pos": [
+      9,
+      -30
+     ],
+     "map": 1
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In Viridian City north part, walking north toward Route 2."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 26,
+     "pos": [
+      9,
+      -34
+     ],
+     "map": 1
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 area / north Viridian, sidestepped left of a sign and walking north. Next: find forest gate building."
+     },
+     "result": "pressed left up up up up up up",
+     "buttons": 33,
+     "pos": [
+      8,
+      -40
+     ],
+     "map": 13
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 (tall grass), walking north to find forest gate building. If wild battle: RUN."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 39,
+     "pos": [
+      8,
+      -46
+     ],
+     "map": 13
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2, trying the gap in the fence just left, then north to forest gate building. If wild battle: RUN."
+     },
+     "result": "pressed left up up up",
+     "buttons": 43,
+     "pos": [
+      7,
+      -49
+     ],
+     "map": 13
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 heading north (go left of tree block, then up) to forest gate building. If wild battle: RUN."
+     },
+     "result": "pressed left left left up up up up up",
+     "buttons": 51,
+     "pos": [
+      4,
+      -54
+     ],
+     "map": 13
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2 heading north on the white path left of the trees, toward the forest gate building. If wild battle: RUN."
+     },
+     "result": "pressed left up up up up up up",
+     "buttons": 58,
+     "pos": [
+      3,
+      -60
+     ],
+     "map": 13
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2; ledge blocked north, going right 5 to gap then up toward forest gate building. If wild battle: RUN."
+     },
+     "result": "pressed right right right right right up up up",
+     "buttons": 66,
+     "pos": [
+      8,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. On Route 2, building at upper left (likely forest gate); walking left to find its door (enter with up). If wild battle: RUN."
+     },
+     "result": "pressed left left left left",
+     "buttons": 70,
+     "pos": [
+      4,
+      -63
+     ],
+     "map": 13
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Entering the forest gate building (door one left of me). Inside, walk up to the north exit. If wild battle: RUN."
+     },
+     "result": "pressed left up up",
+     "buttons": 73,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Inside south gate building, walking up into the forest. If wild battle: RUN."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 81,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. In south gate building, stepping right to the north door and up into forest. If wild battle: RUN."
+     },
+     "result": "pressed right up up",
+     "buttons": 84,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. Now INSIDE the forest near south entrance; heading north then east (east side path leads north). If wild battle: RUN."
+     },
+     "result": "pressed up up up right right right right",
+     "buttons": 91,
+     "pos": [
+      121,
+      -157
+     ],
+     "map": 51
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest near south entrance; heading east then north (east side path leads north). If wild battle: RUN."
+     },
+     "result": "pressed right right right right right up up up",
+     "buttons": 99,
+     "pos": [
+      126,
+      -160
+     ],
+     "map": 51
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, going north up east side path (passed NPC near sign). If wild battle: RUN."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 104,
+     "pos": [
+      126,
+      -165
+     ],
+     "map": 51
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, going north up east side, now exploring right at top of corridor (trainer there). Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up right right right",
+     "buttons": 110,
+     "pos": [
+      129,
+      -168
+     ],
+     "map": 51
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, going north up east side; taking path north between two stump columns. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed right right up up up up up",
+     "buttons": 117,
+     "pos": [
+      131,
+      -173
+     ],
+     "map": 51
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, going north up east side; path between two stump columns. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 123,
+     "pos": [
+      131,
+      -179
+     ],
+     "map": 51
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, reached north end of east corridor (trainer below me, passed). Exploring north/west. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up",
+     "buttons": 127,
+     "pos": [
+      131,
+      -183
+     ],
+     "map": 51
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, going north through grass corridor with NPC/trainer on its right side; open path also leads west just south of it. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 133,
+     "pos": [
+      131,
+      -189
+     ],
+     "map": 51
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, reached an open area at north end of a grass corridor (east wall), now heading west/north. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up left left left left",
+     "buttons": 140,
+     "pos": [
+      127,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, in northern area, heading west along row under trees (then likely south/west/north to exit at NW). Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed left left left left",
+     "buttons": 144,
+     "pos": [
+      123,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, northern area, heading west through grass under trees (then likely south/west/north to exit at NW). Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 150,
+     "pos": [
+      117,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, northern area; going north then west towards NW exit. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up",
+     "buttons": 154,
+     "pos": [
+      117,
+      -196
+     ],
+     "map": 51
+    },
+    {
+     "call": 28,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, NW area; top is blocked by stumps, tree wall to west. Heading south down corridor to find way west, then north to exit. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 160,
+     "pos": [
+      117,
+      -190
+     ],
+     "map": 51
+    },
+    {
+     "call": 29,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, NW area; came west along top. Heading south down grass corridor to find way west, then north to exit (top-left). Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 166,
+     "pos": [
+      117,
+      -184
+     ],
+     "map": 51
+    },
+    {
+     "call": 30,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. INSIDE forest, NW area; came west along top. At south end of grass corridor, now going west along bottom path, then north to exit (top-left). Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed down down left left left left left left",
+     "buttons": 174,
+     "pos": [
+      111,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 31,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Was at west end of bottom path, stump fence on left. Now going up grass along the fence to find gap west, then north to exit (top-left). Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 180,
+     "pos": [
+      111,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 32,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Going up grass corridor between stump fence (left) and trees (right) toward north, then west to exit (top-left). Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 186,
+     "pos": [
+      111,
+      -194
+     ],
+     "map": 51
+    },
+    {
+     "call": 33,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Passed top of stump fence, now heading north then west to exit (top-left). Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up left left left left",
+     "buttons": 194,
+     "pos": [
+      107,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 34,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Top here is blocked; heading SOUTH along the tree column, then look for way WEST, then north to exit. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed left down down down down down down",
+     "buttons": 201,
+     "pos": [
+      106,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 35,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Top is blocked; heading SOUTH in grass corridor east of tree column, then look for way WEST, then north to exit. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 207,
+     "pos": [
+      106,
+      -186
+     ],
+     "map": 51
+    },
+    {
+     "call": 36,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Top is blocked; heading SOUTH in grass corridor east of tree column (someone seen west of trees), then look for way WEST, then north to exit. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 213,
+     "pos": [
+      106,
+      -180
+     ],
+     "map": 51
+    },
+    {
+     "call": 37,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Heading SOUTH then WEST past sign, then up the westmost grass column (person at top there), then north to exit. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed down down down left left left left",
+     "buttons": 220,
+     "pos": [
+      102,
+      -177
+     ],
+     "map": 51
+    },
+    {
+     "call": 38,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Now going up the westmost grass column (stumps on left) to north exit. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed left up up up up up",
+     "buttons": 226,
+     "pos": [
+      101,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 39,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Going up westmost grass column (stumps on left) to north exit. NPC was beside me at turn 39. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 232,
+     "pos": [
+      101,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 40,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Going up westmost grass column (stumps on left) to north exit. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 238,
+     "pos": [
+      101,
+      -194
+     ],
+     "map": 51
+    },
+    {
+     "call": 41,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest, NW area. Going up westmost column (stumps on left) to north exit. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 244,
+     "pos": [
+      101,
+      -200
+     ],
+     "map": 51
+    },
+    {
+     "call": 42,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Goal: Pewter via Viridian Forest. At north exit (top-left, by sign); pressing up to leave into gate, then walk up through gate to Route 2 north. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up",
+     "buttons": 245,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 43,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. Left forest, inside north gate building; walking up through it to Route 2 north, then continue north to Pewter. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 253,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 44,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. In north gate building, at top wall; trying door one tile right (x=5) then up to exit to Route 2 north, then continue north. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed right up up",
+     "buttons": 256,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 45,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. Now out of forest on Route 2 north, going north/right around trees. Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up right right right right right up up up",
+     "buttons": 266,
+     "pos": [
+      8,
+      -103
+     ],
+     "map": 13
+    },
+    {
+     "call": 46,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter City. On Route 2 north, heading up (almost there). Wild battle: RUN; trainer: fight."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 272,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 226.7371587753296
+    }
+   ]
+  },
+  {
+   "calls": 54,
+   "buttons": 300,
+   "claude_buttons": 300,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "walk_to": 0,
+   "walk_to_arrived": 0,
+   "remembered": [],
+   "tokens": {
+    "input": 108,
+    "output": 17977,
+    "cache_read": 67759,
+    "cache_write": 89602
+   },
+   "cost": 0.0,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> Forest gate -> Viridian Forest -> Pewter. Started near a house in (likely) Viridian City; walking north and observing."
+     },
+     "result": "pressed up up up up",
+     "buttons": 4,
+     "pos": [
+      9,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> Forest gate -> Viridian Forest -> Pewter. In north Viridian near old man + girl; walking north past them (column right of old man). If old man blocks with text, read it."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 10,
+     "pos": [
+      9,
+      -32
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> Forest gate -> Viridian Forest -> Pewter. Now at Viridian/Route 2 boundary near a sign; going up the path left of the sign."
+     },
+     "result": "pressed left left up up up up up",
+     "buttons": 17,
+     "pos": [
+      7,
+      -37
+     ],
+     "map": 13
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> Forest gate -> Viridian Forest -> Pewter. Walking up into Route 2."
+     },
+     "result": "pressed up up up",
+     "buttons": 20,
+     "pos": [
+      7,
+      -40
+     ],
+     "map": 13
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> Forest gate -> Viridian Forest -> Pewter. On Route 2, going right of the flower patch then up."
+     },
+     "result": "pressed right up up up up up up",
+     "buttons": 27,
+     "pos": [
+      8,
+      -46
+     ],
+     "map": 13
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> Forest gate -> Viridian Forest -> Pewter. At a fence row, trying gap one tile left (grey bar)."
+     },
+     "result": "pressed left up up up up",
+     "buttons": 32,
+     "pos": [
+      7,
+      -50
+     ],
+     "map": 13
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> Forest gate -> Viridian Forest -> Pewter. Passed fence gap; trees ahead, going around them on the left side then up."
+     },
+     "result": "pressed left left left up up up up up up",
+     "buttons": 41,
+     "pos": [
+      4,
+      -56
+     ],
+     "map": 13
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> Forest gate -> Viridian Forest -> Pewter. Probably on Route 2 now, walking up through tall grass. If blocked, try the white path to the left. Wild battles possible."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 46,
+     "pos": [
+      4,
+      -60
+     ],
+     "map": 13
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: north to Route 2 -> Forest gate -> Viridian Forest -> Pewter. Hit a fence row; going right through tall grass to the gap at its right end, then up. Wild battles possible."
+     },
+     "result": "pressed right right right right up up",
+     "buttons": 52,
+     "pos": [
+      8,
+      -62
+     ],
+     "map": 13
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter. Now on Route 2; building at top-left is probably the Viridian Forest gate. Moving left along the paved path to find its door, then press up to enter."
+     },
+     "result": "pressed up up left left left left",
+     "buttons": 58,
+     "pos": [
+      4,
+      -64
+     ],
+     "map": 13
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up"
+      ],
+      "note": "Goal: Pewter. Entering the Viridian Forest gate building (door one tile left of where I was). Inside, walk up to the north exit into the forest."
+     },
+     "result": "pressed left up",
+     "buttons": 60,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In the south gate building, walking straight up to exit into Viridian Forest."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 68,
+     "pos": null,
+     "map": 50
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In south gate building; stepping right to the door at the top and going up into Viridian Forest."
+     },
+     "result": "pressed right up up",
+     "buttons": 71,
+     "pos": [
+      117,
+      -154
+     ],
+     "map": 51
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter. Now in Viridian Forest, south entrance. Head east first, then north on the east side, then west to the north-west exit."
+     },
+     "result": "pressed up up right right right",
+     "buttons": 76,
+     "pos": [
+      118,
+      -156
+     ],
+     "map": 51
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest near south entrance. Head east first, then north on the east side, then west to the north-west exit."
+     },
+     "result": "pressed up right right right right right",
+     "buttons": 82,
+     "pos": [
+      123,
+      -157
+     ],
+     "map": 51
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, going north up the east side path (trainer there, battle OK: press a). Then west to the north-west exit."
+     },
+     "result": "pressed right right right up up up",
+     "buttons": 88,
+     "pos": [
+      126,
+      -160
+     ],
+     "map": 51
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, going north up the east side path (trainer there, battle OK: press a). Then west to the north-west exit."
+     },
+     "result": "pressed up up up up",
+     "buttons": 92,
+     "pos": [
+      126,
+      -164
+     ],
+     "map": 51
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, going north up the east side path (trainer there, battle OK: press a). Then west to the north-west exit."
+     },
+     "result": "pressed up up up up",
+     "buttons": 96,
+     "pos": [
+      126,
+      -168
+     ],
+     "map": 51
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, heading north through tall grass (battle: press a). Then find way west to north-west exit."
+     },
+     "result": "pressed up up up up",
+     "buttons": 100,
+     "pos": [
+      126,
+      -172
+     ],
+     "map": 51
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, heading north through tall grass (battle: press a). Then find way west to north-west exit."
+     },
+     "result": "pressed up up up up",
+     "buttons": 104,
+     "pos": [
+      126,
+      -176
+     ],
+     "map": 51
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, heading north through tall grass corridor (battle: press a). Then find way west to north-west exit."
+     },
+     "result": "pressed up up up up",
+     "buttons": 108,
+     "pos": [
+      126,
+      -180
+     ],
+     "map": 51
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, at top of grass corridor near a sign; going north past the sign (left side). Then find way west to north-west exit. Battle: press a. East of here is a trainer and a path going down."
+     },
+     "result": "pressed up left up up up",
+     "buttons": 113,
+     "pos": [
+      125,
+      -184
+     ],
+     "map": 51
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, walking north up stump-lined corridor past a sign. Then find way west to north-west exit. Battle: press a."
+     },
+     "result": "pressed up up up up",
+     "buttons": 117,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "a"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, picking up item ball in corridor (stump-lined), then go north and find way west to north-west exit. Battle: press a."
+     },
+     "result": "pressed up a",
+     "buttons": 119,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, picking up item ball in corridor (stump-lined), then go north and find way west to north-west exit. Battle: press a."
+     },
+     "result": "pressed a",
+     "buttons": 120,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, picked up item in stump-lined corridor (finishing text), then go north and find way west to north-west exit. Battle: press a."
+     },
+     "result": "pressed a",
+     "buttons": 121,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, picked up ANTIDOTE in stump-lined corridor; next go north and find way west to north-west exit. Battle: press a."
+     },
+     "result": "pressed a a",
+     "buttons": 123,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 28,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, picked up ANTIDOTE in stump-lined corridor; next go north and find way west to north-west exit. Battle: press a."
+     },
+     "result": "pressed a up up up",
+     "buttons": 127,
+     "pos": [
+      125,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 29,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "a"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, picking up item at top of stump corridor; then go north/west to north-west exit. Battle: press a."
+     },
+     "result": "pressed up up up right right a",
+     "buttons": 133,
+     "pos": [
+      127,
+      -191
+     ],
+     "map": 51
+    },
+    {
+     "call": 30,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest; heading north/west to north-west exit. Going right of stump column then up. Battle: press a."
+     },
+     "result": "pressed right right right right up up up up",
+     "buttons": 141,
+     "pos": [
+      131,
+      -195
+     ],
+     "map": 51
+    },
+    {
+     "call": 31,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, east side corridor going north; then head west to north-west exit. Battle: press a."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 147,
+     "pos": [
+      131,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 32,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, reached top of east corridor; now heading west, then find way to north-west exit. Battle: press a."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 153,
+     "pos": [
+      125,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 33,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, top corridor heading west from east corridor; find way to north-west exit. Battle: press a."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 159,
+     "pos": [
+      119,
+      -199
+     ],
+     "map": 51
+    },
+    {
+     "call": 34,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, top-west area, now heading south down the west corridor toward the next northbound path to NW exit. Battle: press a."
+     },
+     "result": "pressed left left left down down down down down",
+     "buttons": 167,
+     "pos": [
+      116,
+      -194
+     ],
+     "map": 51
+    },
+    {
+     "call": 35,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, heading south down grass corridor, then west and north to NW exit. Battle: press a."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 173,
+     "pos": [
+      116,
+      -188
+     ],
+     "map": 51
+    },
+    {
+     "call": 36,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, heading south down grass corridor, then west and north to NW exit. Battle: press a."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 179,
+     "pos": [
+      116,
+      -182
+     ],
+     "map": 51
+    },
+    {
+     "call": 37,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, went south down grass corridor, now west then north toward NW exit. Battle: press a."
+     },
+     "result": "pressed left left up up up up up up",
+     "buttons": 187,
+     "pos": [
+      114,
+      -184
+     ],
+     "map": 51
+    },
+    {
+     "call": 38,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest west section, heading north to NW exit. Tree blocked middle column; trying grass on left side going up. Battle: press a."
+     },
+     "result": "pressed left left up up up up up up",
+     "buttons": 195,
+     "pos": [
+      112,
+      -190
+     ],
+     "map": 51
+    },
+    {
+     "call": 39,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest west section, heading north to NW exit, walking up the grass column between stumps and trees. Battle: press a."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 201,
+     "pos": [
+      112,
+      -196
+     ],
+     "map": 51
+    },
+    {
+     "call": 40,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, at top of a section (stump wall north), heading west to find NW exit. Battle: press a."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 207,
+     "pos": [
+      111,
+      -196
+     ],
+     "map": 51
+    },
+    {
+     "call": 41,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, top section (stump wall north), heading west to find NW exit. Battle: press a."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 213,
+     "pos": [
+      111,
+      -196
+     ],
+     "map": 51
+    },
+    {
+     "call": 42,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, top section (stump wall north), heading west to find NW exit. Battle: press a."
+     },
+     "result": "pressed up left left left left left left",
+     "buttons": 220,
+     "pos": [
+      106,
+      -197
+     ],
+     "map": 51
+    },
+    {
+     "call": 43,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, top section. West of the tree column is the exit corridor (sign). Going south along the tree column to find the way around west, then go north to exit. Battle: press a."
+     },
+     "result": "pressed down down down down down down down down",
+     "buttons": 228,
+     "pos": [
+      106,
+      -189
+     ],
+     "map": 51
+    },
+    {
+     "call": 44,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, top section. West of the tree column is the exit corridor (sign). Going south along the tree column to find the way around west, then go north to exit. Battle: press a."
+     },
+     "result": "pressed down down down down down down down down",
+     "buttons": 236,
+     "pos": [
+      106,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 45,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, top section. Going around the south end of the tree column to get west, then go north to exit. Trainer NPC seen west of column. Battle: press a."
+     },
+     "result": "pressed down down down down left left left left",
+     "buttons": 244,
+     "pos": [
+      102,
+      -177
+     ],
+     "map": 51
+    },
+    {
+     "call": 46,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, now at west side (left edge stumps), walking north through grass to the exit at north-west. Battle: press a."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 252,
+     "pos": [
+      102,
+      -181
+     ],
+     "map": 51
+    },
+    {
+     "call": 47,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, west side stump corridor, walking north to exit at north-west. An NPC stood directly above me; going around on left. Battle: press a."
+     },
+     "result": "pressed left up up up up up",
+     "buttons": 258,
+     "pos": [
+      101,
+      -186
+     ],
+     "map": 51
+    },
+    {
+     "call": 48,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, west side stump corridor, walking north to exit at north-west. Passed NPC (now below). Battle: press a."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 264,
+     "pos": [
+      101,
+      -192
+     ],
+     "map": 51
+    },
+    {
+     "call": 49,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In Viridian Forest, west side stump corridor, walking north to exit at north-west (x left edge). Battle: press a."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 270,
+     "pos": [
+      101,
+      -198
+     ],
+     "map": 51
+    },
+    {
+     "call": 50,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. At north-west exit of Viridian Forest, pressing up to leave. Then walk through gate (up) to Route 2 north, then north to Pewter. Battle: press a."
+     },
+     "result": "pressed up up up",
+     "buttons": 273,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 51,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. Now inside north gate building of Viridian Forest; walking up to exit to Route 2 north, then go north to Pewter. Battle: press a."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 281,
+     "pos": null,
+     "map": 47
+    },
+    {
+     "call": 52,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. In north gate building; exit door at top (right of where I stood). After leaving, go north on Route 2 to Pewter City. Battle: press a."
+     },
+     "result": "pressed right up up",
+     "buttons": 284,
+     "pos": [
+      3,
+      -98
+     ],
+     "map": 13
+    },
+    {
+     "call": 53,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. Exited forest, now on Route 2 north. Going right then up to Pewter City. Battle: press a."
+     },
+     "result": "pressed up right right right right right up up up",
+     "buttons": 293,
+     "pos": [
+      8,
+      -102
+     ],
+     "map": 13
+    },
+    {
+     "call": 54,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Goal: Pewter. On Route 2 north (past forest), heading up the sandy path to Pewter City. Battle: press a."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 300,
+     "pos": [
+      8,
+      -109
+     ],
+     "map": 2
+    },
+    {
+     "secs": 227.58011770248413
+    }
+   ]
+  }
+ ]
+}

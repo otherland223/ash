@@ -642,3 +642,55 @@ The fourth goal (6, 10) lies in a corner the explorer never came near (no frame 
 Conclusion: the legs work on recorded ground and, after one exploration walk that stands on or next
 to the goal tiles, on new ground, with the same encoder. Open: an explorer from pixels (Claude
 instead of the privileged walker) and the Haiku task on new ground.
+
+### Model comparison, ablation, steps-to-goal head (2026-12-28)
+
+**Model comparison** (`runs/m5_models`, forest task, `claude` CLI, 5 episodes, 150-call limit).
+New mode `hints`: the named places are listed in the press tool's description, with no navigator.
+Costs are API-price estimates; Sonnet/Opus 5.6 prices were added to `agent.PRICES` (cache reads 0.05x).
+
+| Model | Mode | Success | Calls (range) | Buttons | $ / ep |
+|---|---|---|---|---|---|
+| Haiku 5.5 | minimal | 0/5 | 150 | 402 | 0.079 |
+| Haiku 5.5 | hints | 0/5 | 150 | 508 | 0.089 |
+| Sonnet 5.6 | hints | 5/5 | 62 (46-86) | 341 | 0.491 |
+| Opus 5.6 | hints | 5/5 | 36 (33-42) | 281 | 0.562 |
+| Haiku 5.5 | legs (m4_forest_final) | 5/5 | 8.2 (5-12) | 234 | 0.0033 |
+| Sonnet 5.6 | legs (CPU) | 5/5 | 10.8 (10-12) | 255 | 0.070 |
+| Opus 5.6 | legs (CPU) | 5/5 | 12.2 (10-14) | 258 | 0.139 |
+
+The Sonnet/Opus legs runs first died with CUDA OOM (another process held the GPU) and were rerun
+on the CPU (`run_legs_cpu.sh`). The legs cut the cost 7x for Sonnet and 4x for Opus.
+
+**Ablation** (`runs/ablation_forest`, testset_forest, 2 seeds x 150 pairs). `TopoPlanner.src`
+counts where each move came from. `topo*+blind` replaces MPC with a random non-blocked button.
+
+| Legs | Success | SPL | Move source |
+|---|---|---|---|
+| topodr + jepa (final) | 300/300 | 0.94 | 99% replay |
+| topodr + blind | 300/300 | 0.94 | 98-99% replay |
+| topod + jepa (no replay) | 211/300 | 0.64 | ~96-100% MPC to sub-goal |
+| topod + blind | 3/300 | | |
+| jepa alone | 90/300 | | |
+| random | 2/300 | | |
+
+On recorded ground the predictor adds nothing measurable to the final legs; replay does the work.
+
+**Steps-to-goal head.** MLP on [a, b, a-b] of normalised embeddings, predicts log1p(hops) on the
+memory graph (cap 64). v1 (`train_dist.py`, trained on encoder embeddings): Spearman 0.92 on held-out
+nodes (L2: 0.32), 0.95 against true geodesic distance on the forest test set (L2: 0.50). As an MPC
+cost it was *worse* than L2 (25-27% alone, 31-35% with memory): MPC scores *predicted* embeddings,
+and the optimiser exploits the head's errors there. Fix 1 (`train_dist_pred.py`): fine-tune on
+1-4-step predictor rollouts along recorded episodes, label = hops of the nearest node of the real
+frame. On held-out episodes: Spearman 0.968, MAE 2.5 steps (v1: 0.889, 3.75; L2: 0.234). Fix 2
+`mix`: head far from the goal, L2 once the head says <= 6 steps. Fix 3: horizon 6.
+
+| MPC cost | Alone H4 | Alone H6 | + memory, no replay, H4 | H6 |
+|---|---|---|---|---|
+| L2 (old) | ~30% | 26-27% | ~70% | |
+| head (fix 1) | 36-39% | 39-40% | 51% | |
+| head + L2 near (fix 2) | 40-41% | 44-45% | 57-64% | 58-61% |
+
+Long trips alone: 8-11% (L2) to 33% (fix 2, H6). Conclusion: learned distance helps the predictor
+plan on its own, but inside the memory (sub-goal 5 hops ahead) L2 is still better. Next: train the
+encoder itself on step distance.

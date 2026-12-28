@@ -1,6 +1,6 @@
 [project]
 name = "gb-nav-jepa"
-version = "0.1.0"
+version = "0.2.0"
 description = "Learned legs for an LLM agent: a small JEPA world model + topological memory let Claude navigate a Game Boy RPG from pixels (research lab)"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -33,6 +33,22 @@ api = ["anthropic"]
 
 [project.urls]
 Repository = "https://github.com/otherland1312/ash"
+Changelog = "https://github.com/otherland1312/ash/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using SDL2 binaries"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["scripts/dev"]
+
+[tool.ruff.lint]
+# research code: compact one-liners and short loop names are kept on purpose
+ignore = ["E701", "E702", "E741", "E402"]
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]

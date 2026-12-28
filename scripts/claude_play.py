@@ -35,7 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rom", default="roms/red.gb")
     ap.add_argument("--task", default="pokecenter", choices=sorted(TASKS))
-    ap.add_argument("--mode", default="nav", choices=["minimal", "nav"])
+    ap.add_argument("--mode", default="nav", choices=["minimal", "hints", "nav"])
     ap.add_argument("--legs", default="jepa", help="bfs | jepa | any eval_nav navigator name")
     ap.add_argument("--ckpt", default="runs/jepa_v7/latest.pt")
     ap.add_argument("--topo", default=None, help="memory file for topo* legs (default: next to the ckpt)")

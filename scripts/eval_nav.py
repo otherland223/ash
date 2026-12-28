@@ -79,7 +79,13 @@ def make_navs(names: list[str], ckpt: str, horizon: int, topo: str | None = None
             from gb_nav_jepa.topo import TopoMemory, TopoPlanner
 
             head, local = n.split("+", 1)
-            loc = make_navs([local], ckpt, horizon)[0]
+            if local == "blind":  # ablation: memory without the predictor (random non-blocked button instead of MPC)
+                from gb_nav_jepa.wm import load_world_model
+
+                loc = RandomNavigator()
+                loc.blind, loc.wm, loc.name = True, load_world_model(ckpt), "blind"
+            else:
+                loc = make_navs([local], ckpt, horizon)[0]
             doors = head.startswith("topod")  # door-context memory (TopoMemory.build_doors)
             replay = head.startswith("topodr")  # + replay recorded buttons outdoors too
             mem = TopoMemory.load(topo or ckpt.replace("latest.pt", "topo_r1_doors.pt" if doors else "topo_r1.pt"))
@@ -106,7 +112,20 @@ def make_navs(names: list[str], ckpt: str, horizon: int, topo: str | None = None
             parts = n.split("-")
             nov = next((float(p[1:]) for p in parts[2:] if p.startswith("n")), 0.0)
             sig = next((float(p[1:]) for p in parts[2:] if p.startswith("s")), 1.5)
-            nav = JepaPlanner(wm, horizon=horizon, cost=parts[1], novelty=nov, blocked="b" in parts[2:], sigma=sig)
+            # jepa-steps*: learned walking distance; jepa-stepsp*: the head also trained on predicted latents
+            cost = "steps" if parts[1].startswith("steps") else "mix" if parts[1].startswith("mix") else parts[1]
+            nav = JepaPlanner(wm, horizon=horizon, cost=cost,
+                              novelty=nov, blocked="b" in parts[2:], sigma=sig)
+            if parts[1] in ("stepsp", "mixp"):
+                nav.name = nav.name.replace(cost, parts[1])
+            if parts[1].startswith(("steps", "mix")):
+                import sys
+
+                sys.path.insert(0, str(Path(__file__).parent))
+                from train_dist import load_dist_head
+
+                f = "dist_head_pred.pt" if parts[1] in ("stepsp", "mixp") else "dist_head.pt"
+                nav.dhead = load_dist_head(ckpt.replace("latest.pt", f), wm.device)
             if sig != 1.5:
                 nav.name += f"-s{sig:g}"
             navs.append(nav)
@@ -189,6 +208,8 @@ def main():
             gb.pyboy.tick(1, True, False)
             goal = Goal(frame=frames[b], gx=int(pos[b][0]), gy=int(pos[b][1]))
             res = run_leg(gb, nav, goal, budget, args.tol)
+            if hasattr(nav, "src"):
+                res["src"] = dict(nav.src)
             res.update(direction=direction, start=a, goal=b, dist=dist, geo=gdist, budget=budget)
             rows.append(res)
         chain = None

@@ -9,6 +9,7 @@ baseline and the evaluation see it).
                embedding, take the first move of the best sequence (MPC).
                cost="latent": L2 distance of embeddings (EB-JEPA planning cost)
                cost="probe":  tile distance of probe positions (compact state)
+               cost="steps":  learned walking distance between latents (distance head, train_dist.py)
   BfsNavigator hand-written baseline: BFS on the walkable grid towards the
                goal position.
   RandomNavigator  uniform random moves.
@@ -74,6 +75,13 @@ class JepaPlanner:
             return (self.wm.position(zs).float() - tgt).abs().sum(-1)
         if self.cost == "latent":
             return (zs - goal.z).norm(dim=-1)
+        if self.cost == "steps":  # learned walking distance (scripts/train_dist.py), same frozen latents
+            return self.dhead(zs.float(), goal.z.float().to(zs.device))
+        if self.cost == "mix":  # learned steps while the goal is far; plain L2 once some future gets near
+            dh = self.dhead(zs.float(), goal.z.float().to(zs.device))
+            if float(dh.min()) <= getattr(self, "near", 6.0):
+                return (zs - goal.z).norm(dim=-1)
+            return dh
         return (self.wm.position(zs) - self.wm.position(goal.z)).abs().sum(-1)  # Manhattan tiles
 
     def act(self, gb: GameBoy, goal: Goal) -> str:

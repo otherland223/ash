@@ -10,7 +10,6 @@ Evaluation legs go waypoint i -> i+gap (north) and i+gap -> i (south).
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 
 import numpy as np
 
