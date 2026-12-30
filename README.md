@@ -65,6 +65,12 @@ What this shows:
 ### Navigation alone
 
 Here no LLM is involved. The goal is a screenshot, and the legs walk there from pixels.
+
+<p align="center">
+<img src="assets/forest-start-goal.png" width="560" alt="Two Game Boy screens from Viridian Forest: an example start on the left and goal on the right. The two look almost the same, which is why the legs need a memory.">
+<br><sub>An example start (left) and goal (right) in Viridian Forest, as the legs see them. Many forest screens look almost the same.
+Pokémon Red screens © Nintendo, Creatures, Game Freak, shown for commentary.</sub>
+</p>
 The results are success rate and SPL (1.0 = shortest path every time).
 
 | Forest | Route 2 | Route 22 | Known terrain | Across buildings to Pewter | 7 places × 3 starts |
@@ -165,7 +171,7 @@ Design notes and known gaps: [docs/design.md](docs/design.md).
 | Not in this repo | Why | How to get it |
 |---|---|---|
 | ROM | copyrighted | dump your own cartridge, see [roms/README.md](roms/README.md) |
-| Save states, recorded frames, screenshots, GIFs | contain game imagery | generated locally by the scripts below |
+| Save states, recorded frames, screenshots, GIFs (except the one example image above) | contain game imagery | generated locally by the scripts below |
 | Trained checkpoints and memories (`runs/jepa_*`) | trained on game frames | train locally (Reproduce, step 3) |
 | Datasets (`data/nav_v*`) | game frames | recorded locally (Reproduce, step 2) |
 

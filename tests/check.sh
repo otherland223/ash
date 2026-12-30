@@ -14,8 +14,8 @@ links() {        # every file that a page points to exists
     for l in $(grep -oE '\]\([^)#: ]+' "$p" | cut -c3- | sort -u) $(grep -oE 'src="[^":]+"' "$p" | cut -d'"' -f2 | sort -u); do
       case $l in http*) ;; *) [ -e "$(dirname "$p")/$l" ] || { echo "$p: $l does not exist"; r=1; } ;; esac; done; done; return $r
 }
-no_game_data() { # no ROM, save state or recorded frames may ever be in the repository
-  ! git ls-files | grep -iE '\.(gb|gbc|sav|state|npz|png|gif|jpe?g|mp4)$|^(data|states)/'
+no_game_data() { # no ROM, save state or recorded frames; one README screenshot is the only exception
+  ! git ls-files | grep -v '^assets/forest-start-goal\.png$' | grep -iE '\.(gb|gbc|sav|state|npz|png|gif|jpe?g|mp4)$|^(data|states)/'
 }
 run_logs() {     # the Claude run logs parse and hold no images
   python3 - <<'PY'
