@@ -113,7 +113,7 @@ The full record, with dates and every failed attempt, is in
 For a sense of scale: an independent, unverified single run of a frontier model with screen
 input only reports 1,381 turns and about $50 to reach Pewter
 ([source](https://dev.to/qingze_hu_c4c251c1b353ede/i-replicated-the-vision-only-pokemon-run-anthropic-showcased-on-the-fable-5-launch-page-then-i-35ah)).
-ash gets there in 8 decisions and $0.003.
+**ash gets there in 8 decisions and $0.003.**
 
 **This is not a fair race.** The others play the whole game, with battles, on ground they never
 trained on. ash covers about 1% of the game, and its legs were trained on that ground. What ash
