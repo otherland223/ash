@@ -5,8 +5,8 @@ both learned from pixels, walk a Game Boy character (Pokémon Red) to wherever C
 With these legs, the smallest Claude model crosses Viridian Forest in 8 decisions for $0.003. That
 is the same success rate as Claude Opus without legs, at about 1/170 of the cost.
 
-[![Tests](https://github.com/otherland1312/ash/actions/workflows/tests.yml/badge.svg)](https://github.com/otherland1312/ash/actions/workflows/tests.yml)
-[![Release](https://img.shields.io/github/v/release/otherland1312/ash)](https://github.com/otherland1312/ash/releases)
+[![Tests](https://github.com/otherland223/ash/actions/workflows/tests.yml/badge.svg)](https://github.com/otherland223/ash/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/otherland223/ash)](https://github.com/otherland223/ash/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > Research code, not a product. The ROM, save states, recorded frames and trained checkpoints are
@@ -316,7 +316,7 @@ To work on it: `uv sync --group dev`, then `tests/check.sh` (seconds) and
   title  = {ash: learned JEPA legs for an LLM agent in a Game Boy RPG},
   author = {PI},
   year   = {2026},
-  url    = {https://github.com/otherland1312/ash}
+  url    = {https://github.com/otherland223/ash}
 }
 ```
 

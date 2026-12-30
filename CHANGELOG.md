@@ -1,7 +1,7 @@
 # Changes
 
 Newest first. Versions follow [Semantic Versioning](https://semver.org). Each version has a
-[release](https://github.com/otherland1312/ash/releases) with these notes.
+[release](https://github.com/otherland223/ash/releases) with these notes.
 
 ## 0.2.0, 2026-12-28
 

@@ -32,8 +32,8 @@ dependencies = [
 api = ["anthropic"]
 
 [project.urls]
-Repository = "https://github.com/otherland1312/ash"
-Changelog = "https://github.com/otherland1312/ash/blob/main/CHANGELOG.md"
+Repository = "https://github.com/otherland223/ash"
+Changelog = "https://github.com/otherland223/ash/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = ["pytest>=8"]
