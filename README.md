@@ -35,6 +35,10 @@ handles dialogs. It hands the walking to a small learned system that never reads
 The harness, tools and limits are the same for every row (150 decisions, 5 episodes per row unless
 noted). All runs go through the `claude` CLI. `$` is the token cost at API prices.
 
+<p align="center">
+<img src="assets/cost-chart.svg" width="900" alt="Haiku alone fails 0 of 5. Sonnet and Opus succeed without legs for about $0.50 per episode. Haiku with the ash legs succeeds 5 of 5 for $0.0033, about 1/170 of the Opus cost.">
+</p>
+
 | Model | Help | Success | Decisions | Button presses | $ / episode |
 |---|---|---|---|---|---|
 | Haiku 5.5 | none (screen only) | 0/5 | 150 (limit) | 402 | 0.079 |
