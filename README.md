@@ -316,6 +316,19 @@ assistant: it wrote much of the code, ran the experiments and drafted the texts.
 this README comes from a run log in this repository or from the lab notebook. The list of changes
 is in [CHANGELOG.md](CHANGELOG.md).
 
+The work ran from 2026-11-22 to 2026-12-28. Before 2026-12-21 it was not under version control,
+so the git history starts there with a few large commits. The dates below come from the
+[lab notebook](docs/LAB_NOTEBOOK.md):
+
+| Date | Step |
+|---|---|
+| 2026-11-22 | emulator, RAM checks and recorder; first JEPA trained on game frames |
+| 2026-11-23 | navigation from one goal screenshot (97–99%), unseen Route 22, Claude plays, Haiku with a pointing tool |
+| 2026-11-24 | Route 2 and Viridian Forest recorded, world model retrained, forest task with Claude |
+| 2026-11-25 to 12-05 | unseen ground: the eye test and a memory that distrusts the latent |
+| 2026-12-21 | first commit, published as ash (v0.1.0) |
+| 2026-12-28 | model comparison, ablation, steps-to-goal head, tests and CI (v0.2.0) |
+
 To work on it: `uv sync --group dev`, then `tests/check.sh` (seconds) and
 `GBNAV_DEVICE=cpu uv run pytest` (CPU, no ROM needed, the world-model test needs `../eb_jepa`).
 
